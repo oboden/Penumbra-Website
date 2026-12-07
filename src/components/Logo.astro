@@ -9,6 +9,6 @@ const { class: cls = "" } = Astro.props;
 </picture>
 <style>
   .logo { display: inline-block; line-height: 0; }
-  .logo img { width: clamp(160px, 12vw, 200px); height: auto; }
-  @media (max-width: 479px) { .logo img { width: 128px; } }
+  .logo img { width: clamp(132px, 9vw, 160px); height: auto; transition: filter .3s ease; }
+  @media (max-width: 479px) { .logo img { width: 112px; } }
 </style>

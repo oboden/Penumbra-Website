@@ -59,17 +59,17 @@
   --fs-body: 1rem;                                          /* 16 */
   --fs-label: 0.75rem;                                      /* 12 */
 
-  /* Layout: 1440 frame, 80px margins */
-  --max-width: 1280px;
+  /* Layout: narrow side gutters (40px max), nav 60 to 76px */
+  --max-width: 1520px;   /* wide, edge-led layout (21 Oaks / Daniel Blue feel); text blocks keep their own max-widths */
   --gutter: 24px;
-  --page-margin: clamp(16px, 5.5vw, 80px);
+  --page-margin: clamp(16px, 2.5vw, 40px);
   --space-section: clamp(56px, 3rem + 3vw, 96px);
   --space-xl: clamp(36px, 2rem + 1.5vw, 56px);
   --space-l: clamp(24px, 1.25rem + 1vw, 40px);
   --space-m: 24px;
   --space-s: 16px;
   --space-xs: 8px;
-  --nav-height: clamp(64px, 3.5rem + 1.6vw, 95px);
+  --nav-height: clamp(60px, 3rem + 1.1vw, 76px);
   --radius-pill: 0;
 
   --shadow-float: 6px 6px 30px rgba(0, 0, 0, 0.1);

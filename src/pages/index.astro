@@ -28,17 +28,21 @@ const slides = [
 ---
 <Base description="Design, procurement and project delivery for homes, hotels and workplaces, from the first brief to the final handover.">
   <!-- Hero slider -->
-  <section class="hero on-dark" aria-label="Introduction">
+  <section class="hero on-dark" aria-label="Introduction" data-hero>
     <div class="hero__slides">
       {slides.map((s, i) => (
         <img src={s.src} alt={s.alt} class:list={["hero__img", { "is-active": i === 0 }]} width="1440" height="759" fetchpriority={i === 0 ? "high" : "auto"} />
       ))}
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
-    <div class="container hero__content">
+    <div class="hero__content">
       <p class="label">Interior design · Procurement · Project delivery</p>
-      <h1 class="display-xl reveal">We’ll take it from here.</h1>
-      <p class="hero__sub reveal">Design, procurement and project delivery for homes, hotels and workplaces, from the first brief to the final handover.</p>
+      <h1 class="hero__title">We’ll take it from here.</h1>
+      <p class="hero__sub">Design, procurement and project delivery for homes, hotels and workplaces, from the first brief to the final handover.</p>
+      <div class="hero__actions">
+        <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+        <a href="/projects/" class="btn btn--ghost">View our work</a>
+      </div>
     </div>
     {slides.length > 1 && (
       <div class="hero__dots" role="tablist" aria-label="Choose a project">
@@ -198,19 +202,24 @@ const slides = [
   .wwd .center { margin-top: var(--space-l); }
   .band-paper { background: var(--paper); }
 
-  .hero { position: relative; height: min(796px, calc(100svh - var(--nav-height) + 40px)); min-height: 480px; display: flex; align-items: center; color: var(--white); overflow: hidden; margin-top: 10px; }
+  /* Full-screen hero: image fills the first screen, nav sits transparent on top, copy anchored bottom-left */
+  .hero { position: relative; height: 100svh; min-height: 560px; margin-top: calc(-1 * var(--nav-height)); display: flex; align-items: flex-end; color: var(--white); overflow: hidden; }
   .hero__slides, .hero__img { position: absolute; inset: 0; }
   .hero__img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
   .hero__img.is-active { opacity: 1; }
-  .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.15) 65%); }
-  @media (max-width: 767px) { .hero { align-items: flex-end; padding-bottom: 40px; } .hero__shade { background: linear-gradient(0deg, rgba(0,0,0,.65), rgba(0,0,0,.1) 75%); } }
-  .hero__content { position: relative; display: grid; gap: 14px; max-width: calc(1040px + 2 * var(--page-margin)); margin-inline: 0; }
-  .hero__content h1 { color: var(--secondary-cream); }
-  .hero__sub { max-width: 46ch; color: var(--secondary-cream); font-size: 1.0625rem; }
-  .hero__dots { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; gap: 12px; }
+  /* Scrim: dark band at the top for the nav, deeper at the bottom-left for the copy. Works on light or dark photos. */
+  .hero__shade { position: absolute; inset: 0; background:
+    linear-gradient(180deg, rgba(10,20,18,.45) 0, rgba(10,20,18,0) 22%),
+    linear-gradient(0deg, rgba(10,20,18,.72) 0, rgba(10,20,18,.25) 45%, rgba(10,20,18,0) 70%),
+    linear-gradient(90deg, rgba(10,20,18,.3), rgba(10,20,18,0) 60%); }
+  .hero__content { position: relative; width: 100%; padding: 0 var(--page-margin) clamp(40px, 7vh, 88px); display: grid; gap: 14px; justify-items: start; }
+  .hero__title { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem); line-height: 1.02; font-weight: 400; letter-spacing: -.02em; max-width: 12ch; color: var(--white); }
+  .hero__sub { max-width: 44ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .hero__dots { position: absolute; right: var(--page-margin); bottom: clamp(40px, 7vh, 88px); display: flex; gap: 12px; }
   .hero__dots button { width: 23px; height: 23px; border-radius: 50%; border: 1px solid #fff; background: transparent; padding: 0; cursor: pointer; }
   .hero__dots button[aria-selected="true"] { background: radial-gradient(circle, #fff 0 6px, transparent 6.5px); }
-  @media (max-width: 599px) { .hero { margin-top: 0; } }
+  @media (max-width: 599px) { .hero__content { padding-bottom: 48px; } }
 
   .intro { background: var(--cream); display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-m) clamp(24px, 4vw, 56px); padding: clamp(24px, 2.5vw, 36px) clamp(20px, 4vw, 56px); align-items: center; }
   .intro h2 { max-width: 15ch; }
