@@ -8,7 +8,7 @@ const overlay = path === "/";
 ---
 <header class:list={["nav", { "nav--overlay": overlay }]} data-nav>
   <div class="nav__inner">
-    <a href="/" class="nav__logo" aria-label="Penumbra home"><Logo /></a>
+    <a href="/" class="nav__logo" aria-label="Penumbra home"><Logo class="nav__logo-color" />{overlay && <Logo class="nav__logo-white" variant="white" />}</a>
     <nav aria-label="Main" class="nav__links">
       {mainNav.map((l) => (
         <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
@@ -65,7 +65,9 @@ const overlay = path === "/";
   .nav--overlay:not(.is-solid) .nav__links a { opacity: .85; }
   .nav--overlay:not(.is-solid) .nav__links a:hover, .nav--overlay:not(.is-solid) .nav__links a[aria-current] { opacity: 1; }
   .nav--overlay:not(.is-solid) .nav__links a::after { background: var(--white); }
-  .nav--overlay:not(.is-solid) :global(.logo img) { filter: brightness(0) invert(1); }
+  .nav__logo :global(.nav__logo-white) { display: none; }
+  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-white) { display: inline-block; }
+  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-color) { display: none; }
   .nav__menu { display: none; background: none; border: 0; color: inherit; cursor: pointer; width: 44px; height: 44px; place-items: center; }
   .nav__burger { display: grid; gap: 5px; width: 22px; }
   .nav__burger span { height: 1.5px; background: currentColor; }
