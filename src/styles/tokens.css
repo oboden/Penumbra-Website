@@ -64,6 +64,7 @@
   --gutter: 24px;
   --page-margin: clamp(16px, 2.5vw, 40px);
   --space-section: clamp(56px, 3rem + 3vw, 96px);
+  --space-section-l: clamp(80px, 3.5rem + 6vw, 176px); /* roomier rhythm for the home page sections */
   --space-xl: clamp(36px, 2rem + 1.5vw, 56px);
   --space-l: clamp(24px, 1.25rem + 1vw, 40px);
   --space-m: 24px;

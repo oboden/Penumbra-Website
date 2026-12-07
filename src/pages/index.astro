@@ -220,7 +220,9 @@ const slides = [
   .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
   .band-mist { background: var(--mist); }
-  .wwd { background: var(--cream); padding-block: clamp(40px, 4vw, 64px); }
+  .wwd { background: var(--cream); }
+  /* Home sections get the roomier spacing so each one has space to breathe */
+  .section { padding-block: var(--space-section-l); }
   .band-paper { background: var(--paper); }
 
   /* Full-screen hero: image fills the first screen, nav sits transparent on top, copy anchored bottom-left */
