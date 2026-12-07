@@ -53,7 +53,7 @@ const slides = [
 
   <!-- Intro: statement and subtext stacked on the page background, then large count-up figures -->
   <section class="section-sm">
-    <div class="container">
+    <div class="container intro-split">
       <div class="statement">
         <h2 class="statement__title reveal">Good design matters. The way it is delivered matters just as much.</h2>
         <div class="statement__body reveal">
@@ -260,19 +260,23 @@ const slides = [
   .intro__body { display: grid; gap: 20px; justify-items: start; max-width: 572px; }
   @media (max-width: 767px) { .intro { grid-template-columns: 1fr; } }
 
+  /* Opening: statement on the left, figures in a 2x2 grid beside it; stacked on small screens */
+  .intro-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-xl) clamp(32px, 6vw, 120px); align-items: center; }
+  @media (max-width: 899px) { .intro-split { grid-template-columns: 1fr; } }
+
   /* Opening statement: no box, heading and subtext stacked together */
-  .statement { display: grid; gap: clamp(20px, 2vw, 28px); max-width: 940px; padding-block: clamp(8px, 2vw, 32px) clamp(32px, 4vw, 64px); }
-  .statement__title { font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem); line-height: 1.12; font-weight: 400; letter-spacing: -.015em; }
+  .statement { display: grid; gap: clamp(20px, 2vw, 28px); padding-block: clamp(8px, 2vw, 32px); }
+  .statement__title { font-size: clamp(1.875rem, 1.2rem + 2vw, 2.875rem); line-height: 1.12; font-weight: 400; letter-spacing: -.015em; }
   .statement__body { display: grid; gap: 24px; justify-items: start; max-width: 60ch; font-size: var(--fs-body-l); line-height: 1.6; color: var(--text-muted); }
 
   /* Figures: display size, count up once when they scroll into view */
-  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--rule); }
-  .proof > div { padding: clamp(20px, 2.5vw, 36px) 16px 0 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+  .proof { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 48px) clamp(20px, 3vw, 48px); margin: 0; }
+  .proof > div { padding: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
   .proof dd { order: -1; }
   .proof dt { font-size: .875rem; color: var(--grey-text); }
-  .proof dd { margin: 0; font-size: clamp(3rem, 1.8rem + 4.4vw, 6.25rem); line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
+  .proof dd { margin: 0; font-size: clamp(3rem, 1.6rem + 3.6vw, 5.5rem); line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 767px) { .proof { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
+  
 
   .pgrid { margin-top: clamp(32px, 3vw, 50px); display: grid; grid-template-columns: 302fr 465fr 113fr 352fr; grid-template-rows: 250px 250px; gap: 24px; }
   .pgrid__tile { display: grid; place-items: center; text-decoration: none; color: #fff; }
