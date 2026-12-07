@@ -29,7 +29,7 @@ Home · About · Services · Projects (index + case study template) · Our Appro
 | Colours, type scale, spacing | `src/styles/tokens.css` |
 | Fonts (Konstanz) and base styles | `public/fonts/`, `src/styles/global.css` |
 | Logo, pattern, favicons | `public/brand/`, `public/` |
-| Contact details, menu | `src/data/site.ts` (values marked TODO still needed) |
+| Contact details, menu | `src/data/site.ts` (values marked PLACEHOLDER are dummies) |
 | Placeholder projects | `src/data/projects.ts` |
 | Sanity client | `src/lib/content.ts` |
 
@@ -62,8 +62,25 @@ SANITY_STUDIO_PROJECT_ID=xxxx npx sanity dev     # local
 SANITY_STUDIO_PROJECT_ID=xxxx npx sanity deploy  # hosted at penumbra.sanity.studio
 ```
 
+## Before launch: replace the placeholders
+
+These are dummy values, all in `src/data/site.ts`. Search the file for `PLACEHOLDER`.
+
+| What | Dummy value now | Needs |
+| --- | --- | --- |
+| Phone | +234 555 010 0000 | Real number |
+| WhatsApp | 2345550100000 | WhatsApp Business number, digits only |
+| Email | hello@penumbra.example | Enquiries mailbox (`.example` never delivers) |
+| Studio address | 00 Placeholder Street, Lagos | Real address |
+| Hours | Mon to Fri, 9am to 6pm | Confirm |
+| Years delivering spaces | 10+ | Real figure |
+| Projects completed | 100+ | Real figure |
+| Cities | 5 | Real figure |
+
+Quick check before going live: `grep -rn PLACEHOLDER src/` should return nothing.
+
 ## Still to come
 
 - Penumbra's own project photography (the hero image is a placeholder).
 - Konstanz web licence confirmation.
-- Real contact details, domain and Sanity project ID.
+- Domain and Sanity project ID.

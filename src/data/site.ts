@@ -1,13 +1,14 @@
-// Site-wide settings. Values marked TODO are waiting on Penumbra.
+// Site-wide settings. Values marked PLACEHOLDER are dummy values (Michael, 7 Dec 2026): replace before launch.
+// The README lists every one of them under "Before launch".
 export const site = {
   name: "Penumbra",
   tagline: "Design and project execution for residential, hospitality and commercial spaces.",
-  email: "hello@penumbra.example", // TODO: enquiries mailbox
-  phoneDisplay: "+234 000 000 0000", // TODO
-  whatsappNumber: "2340000000000", // TODO: WhatsApp Business number, digits only
+  email: "hello@penumbra.example", // PLACEHOLDER: enquiries mailbox (.example never delivers)
+  phoneDisplay: "+234 555 010 0000", // PLACEHOLDER: dummy number
+  whatsappNumber: "2345550100000", // PLACEHOLDER: WhatsApp Business number, digits only
   whatsappMessage: "Hi Penumbra, I'd like to talk about a project.",
-  address: "Studio address, Lagos, Nigeria", // TODO
-  hours: "Mon to Fri, 9am to 6pm", // TODO
+  address: "00 Placeholder Street, Lagos, Nigeria", // PLACEHOLDER
+  hours: "Mon to Fri, 9am to 6pm", // PLACEHOLDER: confirm
   social: {
     instagram: "#",
     pinterest: "#",
@@ -15,6 +16,15 @@ export const site = {
     youtube: "#",
   },
 };
+
+// Home page proof row. The content doc leaves these blank ("__ years · __ projects · __ cities · 1 team"),
+// so the first three are PLACEHOLDER round numbers until Penumbra confirms them.
+export const stats = [
+  { value: "10+", label: "Years delivering spaces" },   // PLACEHOLDER
+  { value: "100+", label: "Projects completed" },       // PLACEHOLDER
+  { value: "5", label: "Cities" },                      // PLACEHOLDER
+  { value: "1", label: "Team from brief to handover" }, // from the content doc
+];
 
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`;
 

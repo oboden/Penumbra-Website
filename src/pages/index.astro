@@ -2,7 +2,7 @@
 // Home: layout follows the Figma "Landing page-desktop" frame; copy from the Content & Direction doc.
 import Base from "../layouts/Base.astro";
 import { getFeaturedProjects } from "../lib/content";
-import { whatsappHref } from "../data/site";
+import { whatsappHref, stats } from "../data/site";
 const featured = (await getFeaturedProjects()).slice(0, 5);
 const services = [
   { title: "Design & Consultancy", text: "Space planning, concepts, materials, lighting and furniture, shaped around how the space will be used." },
@@ -51,10 +51,7 @@ const slides = [
         </div>
       </div>
       <dl class="proof" aria-label="Penumbra in numbers">
-        <div><dt>Years delivering spaces</dt><dd aria-label="To be confirmed">—</dd></div>
-        <div><dt>Projects completed</dt><dd aria-label="To be confirmed">—</dd></div>
-        <div><dt>Cities</dt><dd aria-label="To be confirmed">—</dd></div>
-        <div><dt>Team from brief to handover</dt><dd>1</dd></div>
+        {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
       </dl>
     </div>
   </section>
