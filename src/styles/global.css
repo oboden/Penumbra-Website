@@ -56,10 +56,12 @@ p { margin: 0; text-wrap: pretty; }
   background: var(--secondary-brown); color: var(--white); font: 500 1rem/1.2 var(--font-body);
   text-decoration: none; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
 }
-/* Hover (all buttons): brand Sand fill, no visible stroke, Forest text (white on Sand would fail contrast; Forest on Sand is about 8.8:1) */
-.btn:hover, .btn:focus-visible, .btn--outline:hover, .btn--light:hover { background: var(--sand); border-color: var(--sand); color: var(--primary-green); }
+/* Hover. Primary: darker Earth, white text, no visible stroke.
+   Outline and light: brand Sand fill, no visible stroke, Forest text (white on Sand would fail contrast). */
+.btn:hover, .btn:focus-visible { background: var(--earth-dark); border-color: var(--earth-dark); color: var(--white); }
 .btn--outline { background: var(--white); color: var(--primary-green); }
 .btn--light { background: var(--white); color: var(--primary-green); border-color: var(--white); }
+.btn--outline:hover, .btn--outline:focus-visible, .btn--light:hover, .btn--light:focus-visible { background: var(--sand); border-color: var(--sand); color: var(--primary-green); }
 .text-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none; color: #202020; padding-block: 8px; }
 .text-link .arrow { transition: transform .3s var(--ease); }
 .text-link:hover .arrow { transform: translateX(4px); }
