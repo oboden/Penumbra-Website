@@ -2,8 +2,8 @@
 // Home: layout follows the Figma "Landing page-desktop" frame; copy from the Content & Direction doc.
 import Base from "../layouts/Base.astro";
 import { getFeaturedProjects } from "../lib/content";
-import { whatsappHref, stats } from "../data/site";
-const featured = (await getFeaturedProjects()).slice(0, 5);
+import { stats } from "../data/site";
+const featured = (await getFeaturedProjects()).slice(0, 4);
 // PLACEHOLDER testimonials: Penumbra is collecting real quotes (content doc: 2–3, one from a client abroad).
 const testimonials = [
   { who: "Client name · Private home · Ikoyi", head: "Testimonial to come", quote: "A short quote about how the project was run and how it felt to hand it over." },
@@ -17,10 +17,16 @@ const services = [
   { title: "Procurement & Completion", text: "Sourcing, custom furniture, installation, styling and snagging, until the space is ready to use." },
 ];
 const steps = [
-  { t: "Listen & brief", icon: "M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" },
-  { t: "Design & plan", icon: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" },
-  { t: "Source & build", icon: "M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6" },
-  { t: "Finish & hand over", icon: "M5 12l4 4L19 6" },
+  { t: "Listen & brief", text: "We visit the space, hear how you want to live or work in it, and agree scope, budget and timeline." },
+  { t: "Design & plan", text: "Concepts, layouts, materials and lighting, refined with you until every decision is signed off." },
+  { t: "Source & build", text: "We buy, make and coordinate the contractors and artisans on site, with regular updates." },
+  { t: "Finish & hand over", text: "Installation, styling and snagging, then a walkthrough. The space is ready to use." },
+];
+// Planned first articles from the content doc [confirm topics]
+const articles = [
+  { cat: "Material Matters", title: "How we choose finishes for Lagos humidity" },
+  { cat: "Inside the Brief", title: "What a turnkey project actually includes" },
+  { cat: "Penumbra Notes", title: "Building a home in Nigeria from abroad: what to expect" },
 ];
 const slides = [
   { src: "/images/hero-living.jpg", alt: "Living room with a grey sofa, timber coffee table and tall windows", caption: "Placeholder image from the Figma file" },
@@ -78,86 +84,83 @@ const slides = [
     </div>
   </section>
 
-  <!-- Our projects: Figma asymmetric grid -->
+  <!-- Selected work: large tiles in a two-column grid, caption under each -->
   <section class="section">
     <div class="container">
-      <h2 class="sec-title">Our projects</h2>
-      <div class="pgrid">
-        {featured.map((p, i) => (
-          <a href={`/projects/${p.slug}/`} class={`pgrid__tile pgrid__tile--${i + 1} ph reveal`} data-label={`Photo: ${p.name}`}>
-            <span class="pgrid__name">{p.name}</span>
+      <div class="sec-head">
+        <h2 class="display-s">Selected work</h2>
+        <a href="/projects/" class="text-link">All projects <span class="arrow">→</span></a>
+      </div>
+      <div class="work">
+        {featured.map((p) => (
+          <a href={`/projects/${p.slug}/`} class="work__item reveal">
+            <div class="work__img ph" data-label={`Photo: ${p.name}`}></div>
+            <div class="work__cap"><span class="work__name">{p.name}</span><span class="work__meta">{p.kind} · {p.city} · {p.year}</span></div>
           </a>
         ))}
       </div>
-      <div class="center"><a href="/projects/" class="btn btn--outline">View all our projects</a></div>
     </div>
   </section>
 
-  <!-- What we do: Figma "Art" band (text card + image + three framed cards) -->
+  <!-- What we do: left-aligned header, services as image-led cards (no frames) -->
   <section class="section wwd">
     <div class="container">
-      <h2 class="sec-title">What we do</h2>
-      <div class="feature">
-        <div class="feature__card reveal">
-          <h3 class="display-s">One team. Every part of the project.</h3>
+      <div class="sec-head sec-head--split">
+        <h2 class="display-s">One team. Every part of the project.</h2>
+        <div class="sec-head__aside">
           <p>From the first sketch to the last cushion, the same people see your project through. No hand-offs between a designer, a contractor and a supplier.</p>
+          <a href="/services/" class="text-link">Our services <span class="arrow">→</span></a>
         </div>
-        <div class="feature__img ph" data-label="Photo: team on site or a finished room"></div>
       </div>
-      <div class="cards3">
+      <div class="svc3">
         {services.map((s) => (
-          <a href="/services/" class="frame-card reveal">
-            <div class="frame-card__img ph" data-label={`Photo: ${s.title}`}></div>
-            <div class="frame-card__meta"><p class="frame-card__t">{s.title}</p><p class="frame-card__s">{s.text}</p></div>
+          <a href="/services/" class="svc3__item reveal">
+            <div class="svc3__img ph" data-label={`Photo: ${s.title}`}></div>
+            <p class="svc3__t">{s.title}</p>
+            <p class="svc3__s">{s.text}</p>
           </a>
         ))}
       </div>
-      <div class="center"><a href="/services/" class="btn btn--outline">See all services</a></div>
     </div>
   </section>
 
-  <!-- The Penumbra Standard + how we work (Figma "Our process" timeline) -->
+  <!-- How we work + the Penumbra Standard: statement on the left, four numbered steps on the right -->
   <section class="section">
-    <div class="container standard">
-      <p class="label">The Penumbra Standard</p>
-      <h2 class="display-m reveal">Doing the job properly comes before doing it quickly.</h2>
-      <p class="muted">A dining table arrived with a finish that didn’t match the approved sample. We sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
-    </div>
-  </section>
-  <section class="section band-paper">
-    <div class="container">
-      <h2 class="sec-title">How we work</h2>
-      <ol class="timeline">
-        {steps.map((s) => (
-          <li>
-            <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="timeline__t">{s.t}</span>
+    <div class="container how">
+      <div class="how__intro">
+        <p class="label">How we work</p>
+        <h2 class="display-s">Doing the job properly comes before doing it quickly.</h2>
+        <p class="muted">That is the Penumbra Standard. A dining table arrived with a finish that didn’t match the approved sample, so we sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
+        <a href="/approach/" class="text-link">Our approach <span class="arrow">→</span></a>
+      </div>
+      <ol class="how__steps">
+        {steps.map((st, i) => (
+          <li class="reveal">
+            <span class="how__n">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="how__t">{st.t}</h3>
+            <p>{st.text}</p>
           </li>
         ))}
       </ol>
-      <div class="center"><a href="/approach/" class="btn btn--outline">See our approach</a></div>
     </div>
   </section>
 
-  <!-- Journal: Figma blog section -->
+  <!-- Journal: image-led cards -->
   <section class="section">
-    <div class="container journal">
-      <div class="journal__intro">
-        <h2 class="display-s">From the Journal</h2>
-        <p>Why things work, the materials we trust and how our projects come together.</p>
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="display-s">Journal</h2>
+        <a href="/journal/" class="text-link">All articles <span class="arrow">→</span></a>
       </div>
-      <article class="jcard reveal">
-        <p class="label">Material Matters</p>
-        <h3 class="heading">Article title to come</h3>
-        <p>The first Journal articles will be written by the Penumbra team. This card shows where they will appear.</p>
-        <a href="/journal/" class="text-link">Read more <span class="arrow">→</span></a>
-      </article>
-      <article class="jcard reveal">
-        <p class="label">Inside the Brief</p>
-        <h3 class="heading">Article title to come</h3>
-        <p>Each article gets a category, a cover image and a short summary like this one.</p>
-        <a href="/journal/" class="text-link">Read more <span class="arrow">→</span></a>
-      </article>
+      <div class="jgrid">
+        {articles.map((a) => (
+          <a href="/journal/" class="jitem reveal">
+            <div class="jitem__img ph" data-label="Cover image"></div>
+            <p class="jitem__meta">{a.cat} · Coming soon</p>
+            <h3 class="jitem__t">{a.title}</h3>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -187,21 +190,6 @@ const slides = [
     </div>
   </section>
 
-  <!-- Closing CTA -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="intro intro--closing">
-        <h2 class="display-s">Have a space in mind?</h2>
-        <div class="intro__body">
-          <p>Tell us about it. We’ll handle the rest.</p>
-          <div class="row">
-            <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
-            <a href={whatsappHref} class="text-link" target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp <span class="arrow">→</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <script>
@@ -233,7 +221,6 @@ const slides = [
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
   .band-mist { background: var(--mist); }
   .wwd { background: var(--cream); padding-block: clamp(40px, 4vw, 64px); }
-  .wwd .center { margin-top: var(--space-l); }
   .band-paper { background: var(--paper); }
 
   /* Full-screen hero: image fills the first screen, nav sits transparent on top, copy anchored bottom-left */
@@ -261,14 +248,14 @@ const slides = [
   @media (max-width: 767px) { .intro { grid-template-columns: 1fr; } }
 
   /* Opening: statement on the left, figures in a 2x2 grid beside it; stacked on small screens */
-  .intro-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-xl) clamp(32px, 6vw, 120px); align-items: center; }
+  .intro-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-xl) clamp(32px, 6vw, 120px); align-items: start; }
   @media (max-width: 899px) { .intro-split { grid-template-columns: 1fr; } }
   /* Fills the screen below the sticky nav on larger screens, so the next section doesn't show beneath it */
   .intro-screen { min-height: calc(100svh - var(--nav-height)); display: grid; align-items: center; }
   @media (max-width: 899px) { .intro-screen { min-height: 0; } }
 
   /* Opening statement: no box, heading and subtext stacked together */
-  .statement { display: grid; gap: clamp(20px, 2vw, 28px); padding-block: clamp(8px, 2vw, 32px); }
+  .statement { display: grid; gap: clamp(20px, 2vw, 28px); }
   .statement__title { font-size: clamp(1.875rem, 1.2rem + 2vw, 2.875rem); line-height: 1.12; font-weight: 400; letter-spacing: -.015em; }
   .statement__body { display: grid; gap: 24px; justify-items: start; max-width: 440px; font-size: var(--fs-body-l); line-height: 1.6; color: var(--text-muted); }
 
@@ -277,58 +264,20 @@ const slides = [
   .proof > div { padding: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
   .proof dd { order: -1; }
   .proof dt { font-size: .875rem; color: var(--grey-text); }
-  .proof dd { margin: 0; font-size: clamp(3rem, 1.6rem + 3.6vw, 5.5rem); line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
+  .proof dd { margin: 0; font-size: clamp(3.25rem, 1.6rem + 4.6vw, 6.75rem); line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   
 
-  .pgrid { margin-top: clamp(32px, 3vw, 50px); display: grid; grid-template-columns: 302fr 465fr 113fr 352fr; grid-template-rows: 250px 250px; gap: 24px; }
-  .pgrid__tile { display: grid; place-items: center; text-decoration: none; color: #fff; }
-  .pgrid__tile::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); transition: background .4s var(--ease); }
-  .pgrid__tile:hover::before { background: rgba(0,0,0,.35); }
-  .pgrid__name { position: relative; text-transform: uppercase; font-weight: 500; letter-spacing: .02em; }
-  .pgrid__tile--1 { grid-row: 1 / span 2; }
-  .pgrid__tile--2 { grid-column: 2; }
-  .pgrid__tile--3 { grid-column: 3 / span 2; }
-  .pgrid__tile--4 { grid-column: 2 / span 2; grid-row: 2; }
-  .pgrid__tile--5 { grid-column: 4; grid-row: 2; }
   @media (max-width: 899px) {
-    .pgrid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; gap: 16px; }
-    .pgrid__tile { grid-column: auto !important; grid-row: auto !important; }
-    .pgrid__tile--1 { grid-column: 1 / -1 !important; }
-  }
+        }
   @media (max-width: 499px) { .pgrid { grid-template-columns: 1fr; } }
 
-  .feature { margin-top: clamp(24px, 2.5vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1060px; margin-inline: auto; }
-  .feature__card { background: var(--white); padding: clamp(20px, 2vw, 28px) clamp(20px, 2vw, 28px); display: grid; gap: 8px; align-content: center; min-height: 240px; }
-  .feature__img { min-height: 240px; }
-  .cards3 { margin: clamp(24px, 2.5vw, 36px) auto 0; max-width: 1060px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); }
-  .frame-card { border: 20px solid var(--white); background: var(--white); text-decoration: none; display: grid; }
-  .frame-card__img { aspect-ratio: 273 / 314; }
-  .frame-card__meta { padding: 18px 4px 4px; display: grid; gap: 4px; }
-  .frame-card__t { font-weight: 500; }
-  .frame-card__s { font-size: .875rem; color: var(--grey-text); }
   @media (max-width: 767px) { .feature, .cards3 { grid-template-columns: 1fr; } }
 
-  .standard { display: grid; gap: 16px; max-width: calc(820px + 2 * var(--page-margin)); text-align: center; justify-items: center; }
 
-  .timeline { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; border-top: 2px solid var(--primary-green); }
-  .timeline li { display: grid; justify-items: center; gap: 0; text-align: center; position: relative; }
-  .timeline__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e2e2df; }
-  .timeline li::after { content: ""; order: 1; height: 56px; border-left: 2px dashed var(--primary-green); margin-top: 6px; }
-  .timeline__t { order: 2; margin-top: 12px; font-size: .9375rem; }
   @media (max-width: 599px) {
-    .timeline { grid-template-columns: 1fr; gap: 24px; }
-    .timeline::before { left: 18px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--primary-green); }
-    .timeline li { grid-template-columns: 36px 1fr; justify-items: start; align-items: center; gap: 16px; text-align: left; }
-    .timeline li::after { display: none; }
-    .timeline__t { margin: 0; }
-  }
+            }
 
-  .journal { display: grid; grid-template-columns: 1fr 383px 383px; gap: 36px; align-items: center; }
-  .journal__intro { display: grid; gap: 13px; max-width: 355px; }
-  .jcard { background: var(--card); padding: 32px 26px 20px; display: grid; gap: 14px; min-height: 309px; align-content: start; }
-  .jcard .text-link { margin-top: auto; }
   @media (max-width: 1099px) { .journal { grid-template-columns: 1fr 1fr; } .journal__intro { grid-column: 1 / -1; } }
   @media (max-width: 599px) { .journal { grid-template-columns: 1fr; } .jcard { min-height: 0; } }
 
@@ -357,6 +306,55 @@ const slides = [
   .tcard blockquote { margin: 0; display: grid; gap: 6px; }
   .tcard__h { font-size: 1.5rem; font-weight: 500; color: var(--text); }
 
-  .intro--closing h2 { max-width: none; }
-  .intro--closing .intro__body { gap: clamp(24px, 2.5vw, 36px); }
+
+  /* Section header: heading left, link or note right */
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 48px; margin-bottom: clamp(24px, 3vw, 44px); }
+  .sec-head--split { align-items: start; }
+  .sec-head--split h2 { max-width: 16ch; }
+  .sec-head__aside { display: grid; gap: 12px; justify-items: start; max-width: 440px; color: var(--text-muted); }
+
+  /* Selected work */
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px); }
+  .work__item { text-decoration: none; display: grid; gap: 14px; }
+  .work__img { aspect-ratio: 4 / 3; transition: opacity .4s var(--ease); }
+  .work__item:hover .work__img { opacity: .88; }
+  .work__cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+  .work__name { font-size: 1.125rem; font-weight: 500; }
+  .work__meta { font-size: .875rem; color: var(--grey-text); }
+  @media (max-width: 699px) { .work { grid-template-columns: 1fr; } }
+
+  /* What we do */
+  .svc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 36px); }
+  .svc3__item { text-decoration: none; display: grid; gap: 8px; align-content: start; }
+  .svc3__img { aspect-ratio: 4 / 5; margin-bottom: 10px; }
+  .svc3__t { font-size: 1.125rem; font-weight: 500; }
+  .svc3__s { font-size: .9375rem; color: var(--text-muted); max-width: 40ch; }
+  @media (max-width: 767px) { .svc3 { grid-template-columns: 1fr; } .svc3__img { aspect-ratio: 3 / 2; } }
+
+  /* How we work */
+  .how { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--space-xl) clamp(32px, 6vw, 120px); align-items: start; }
+  .how__intro { display: grid; gap: 18px; justify-items: start; position: sticky; top: calc(var(--nav-height) + 32px); }
+  .how__intro .muted { max-width: 44ch; }
+  .how__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.5vw, 20px); }
+  .how__steps li { background: var(--cream); padding: clamp(20px, 2vw, 32px); min-height: clamp(220px, 20vw, 300px); display: grid; grid-template-rows: 1fr auto auto; gap: 8px; }
+  .how__steps li:nth-child(2) { background: var(--earth-tint); } .how__steps li:nth-child(3) { background: var(--mist); }
+  .how__steps li:nth-child(4) { background: var(--primary-green); color: var(--white); }
+  .how__steps li:nth-child(4) p { color: rgba(255,255,255,.82); }
+  .how__n { font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); font-weight: 300; line-height: 1; color: var(--secondary-brown); }
+  .how__steps li:nth-child(4) .how__n { color: var(--sand); }
+  .how__t { font-size: 1.125rem; font-weight: 500; }
+  .how__steps p { font-size: .9375rem; color: var(--text-muted); }
+  @media (max-width: 899px) { .how { grid-template-columns: 1fr; } .how__intro { position: static; } }
+  @media (max-width: 499px) { .how__steps { grid-template-columns: 1fr; } .how__steps li { min-height: 0; grid-template-rows: auto; } }
+
+  /* Journal */
+  .jgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 36px); }
+  .jitem { text-decoration: none; display: grid; gap: 8px; align-content: start; }
+  .jitem__img { aspect-ratio: 4 / 3; margin-bottom: 10px; transition: opacity .4s var(--ease); }
+  .jitem:hover .jitem__img { opacity: .88; }
+  .jitem__meta { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--grey-text); }
+  .jitem__t { font-size: 1.25rem; font-weight: 500; line-height: 1.3; max-width: 26ch; }
+  .jitem:hover .jitem__t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  @media (max-width: 899px) { .jgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .jgrid { grid-template-columns: 1fr; } }
 </style>
