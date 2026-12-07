@@ -9,6 +9,7 @@
   --sage: #6F7F6F;     /* backgrounds or large text only */
   --sand: #CCC6B9;     /* rules, quiet panels */
   --sky: #B9CDD3;
+  --earth-tint: #F8F4EE;  /* Earth at about 7% on white: faint warm band (testimonials) */
   --cream: #F3F1EF;    /* Figma cream, not in the brand manual. Michael chose it for the home intro panel (7 Dec) */
 
   /* Names the components use, mapped onto the brand palette */

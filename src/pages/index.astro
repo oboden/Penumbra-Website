@@ -4,6 +4,13 @@ import Base from "../layouts/Base.astro";
 import { getFeaturedProjects } from "../lib/content";
 import { whatsappHref, stats } from "../data/site";
 const featured = (await getFeaturedProjects()).slice(0, 5);
+// PLACEHOLDER testimonials: Penumbra is collecting real quotes (content doc: 2–3, one from a client abroad).
+const testimonials = [
+  { who: "Client name · Private home · Ikoyi", head: "Testimonial to come", quote: "A short quote about how the project was run and how it felt to hand it over." },
+  { who: "Client name · Hotel · Abuja", head: "Testimonial to come", quote: "A short quote about delivery, timelines or working with one team." },
+  { who: "Client abroad · Family home · Lekki", head: "Testimonial to come", quote: "A short quote from a diaspora client about building from abroad." },
+  { who: "Client name · Workplace · Victoria Island", head: "Testimonial to come", quote: "A short quote about the finished space and how it is used." },
+];
 const services = [
   { title: "Design & Consultancy", text: "Space planning, concepts, materials, lighting and furniture, shaped around how the space will be used." },
   { title: "Project Management & Execution", text: "Contractors, artisans, schedules and site supervision, coordinated by one team." },
@@ -143,16 +150,24 @@ const slides = [
   <section class="section trust">
     <div class="container">
       <h2 class="display-s trust__title">Our clients trust us</h2>
-      <div class="trust__row">
-        {[1, 2, 3].map(() => (
-          <figure class="tcard">
-            <figcaption>Client name · Project type · City</figcaption>
-            <blockquote>
-              <p class="tcard__h">Testimonial to come</p>
-              <p>Penumbra is collecting two or three client quotes, including one from a client abroad.</p>
-            </blockquote>
-          </figure>
-        ))}
+      <div class="marquee" tabindex="0" aria-label="Client testimonials. Hover or focus to pause.">
+        <div class="marquee__track">
+          {[0, 1].map((copy) => (
+            <ul class="marquee__set" aria-hidden={copy === 1 ? "true" : undefined}>
+              {testimonials.map((t) => (
+                <li>
+                  <figure class="tcard">
+                    <figcaption>{t.who}</figcaption>
+                    <blockquote>
+                      <p class="tcard__h">{t.head}</p>
+                      <p>{t.quote}</p>
+                    </blockquote>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -259,16 +274,30 @@ const slides = [
   @media (max-width: 1099px) { .journal { grid-template-columns: 1fr 1fr; } .journal__intro { grid-column: 1 / -1; } }
   @media (max-width: 599px) { .journal { grid-template-columns: 1fr; } .jcard { min-height: 0; } }
 
-  .trust { position: relative; background: var(--paper); overflow: hidden; }
-  .trust::before { content: ""; position: absolute; inset: 0; background: url(/brand/graphic-aide-pattern-brown.svg) center / 900px auto repeat; opacity: .12; pointer-events: none; }
+  .trust { position: relative; background: var(--earth-tint); overflow: hidden; }
+  .trust::before { content: ""; position: absolute; inset: 0; background: url(/brand/graphic-aide-pattern-brown.svg) center / 900px auto repeat; opacity: .035; pointer-events: none; }
   .trust > .container { position: relative; }
   .trust__title { text-align: center; }
-  .trust__row { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .tcard { margin: 0; background: var(--white); padding: 20px; display: grid; gap: 11px; align-content: start; }
-  .tcard figcaption { font-size: .875rem; color: #404040; }
+
+  /* Testimonials: slow continuous scroll, faded edges, pauses on hover or focus */
+  .marquee { margin-top: 48px; overflow: hidden; outline-offset: 6px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+  .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  .marquee__set { list-style: none; margin: 0; padding: 0 24px 0 0; display: flex; gap: 24px; }
+  .marquee__set > li { width: clamp(280px, 30vw, 380px); flex: none; display: flex; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .marquee__track { animation: none; }
+    .marquee__set[aria-hidden] { display: none; }
+  }
+
+  .tcard { margin: 0; background: var(--white); padding: 24px; display: grid; gap: 11px; align-content: start; width: 100%; }
+  .tcard figcaption { font-size: .875rem; color: var(--grey-text); }
   .tcard blockquote { margin: 0; display: grid; gap: 6px; }
-  .tcard__h { font-size: 1.5rem; font-weight: 500; color: #222; }
-  @media (max-width: 899px) { .trust__row { grid-template-columns: 1fr; } }
+  .tcard__h { font-size: 1.5rem; font-weight: 500; color: var(--text); }
 
   .intro--closing h2 { max-width: none; }
 </style>
