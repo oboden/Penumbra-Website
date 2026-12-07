@@ -91,7 +91,7 @@ const overlay = path === "/";
   const onScroll = () => {
     nav?.classList.toggle("is-scrolled", scrollY > 8);
     const navH = nav?.getBoundingClientRect().height ?? 0;
-    const solid = !hero || hero.getBoundingClientRect().bottom <= navH + 1;
+    const solid = !hero || hero.getBoundingClientRect().bottom <= navH * 2;
     nav?.classList.toggle("is-solid", solid);
     // The hero has its own Start a Project button, so the floating one waits until the hero has scrolled away
     document.documentElement.classList.toggle("hero-in-view", !solid);

@@ -51,18 +51,29 @@ const slides = [
     )}
   </section>
 
-  <!-- Intro panel (Figma cream box) with the belief line -->
+  <!-- Intro: statement and subtext stacked on the page background, then large count-up figures -->
   <section class="section-sm">
     <div class="container">
-      <div class="intro">
-        <h2 class="display-s reveal">Good design matters. The way it is delivered matters just as much.</h2>
-        <div class="intro__body reveal">
+      <div class="statement">
+        <h2 class="statement__title reveal">Good design matters. The way it is delivered matters just as much.</h2>
+        <div class="statement__body reveal">
           <p>Penumbra brings design, procurement, project management and execution together. You work with one team that understands the vision, runs the process and takes responsibility for the finished space.</p>
           <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
         </div>
       </div>
-      <dl class="proof" aria-label="Penumbra in numbers">
-        {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      <dl class="proof" aria-label="Penumbra in numbers" data-countup>
+        {stats.map((s) => {
+          const m = s.value.match(/^(\d+)(.*)$/);
+          return (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>
+                <span class="sr-only">{s.value}</span>
+                <span aria-hidden="true" data-count={m ? m[1] : undefined} data-suffix={m ? m[2] : undefined}>{s.value}</span>
+              </dd>
+            </div>
+          );
+        })}
       </dl>
     </div>
   </section>
@@ -193,6 +204,29 @@ const slides = [
   </section>
 </Base>
 
+<script>
+  // Count the figures up from 0 once, when they first scroll into view. Reduced motion: final values stay as rendered.
+  const proof = document.querySelector("[data-countup]");
+  if (proof && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const els = [...proof.querySelectorAll<HTMLElement>("[data-count]")];
+    const below = proof.getBoundingClientRect().top > innerHeight;
+    if (below) {
+      els.forEach((el) => (el.textContent = "0" + (el.dataset.suffix ?? "")));
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const start = performance.now(), dur = 1600;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / dur), ease = 1 - Math.pow(1 - t, 3);
+          els.forEach((el) => (el.textContent = Math.round(Number(el.dataset.count) * ease) + (el.dataset.suffix ?? "")));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.4 });
+      io.observe(proof);
+    }
+  }
+</script>
 <style>
   .section-sm { padding-block: clamp(40px, 2rem + 2vw, 80px); }
   .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
@@ -226,11 +260,19 @@ const slides = [
   .intro__body { display: grid; gap: 20px; justify-items: start; max-width: 572px; }
   @media (max-width: 767px) { .intro { grid-template-columns: 1fr; } }
 
-  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: 24px 0 0; border-top: 1px solid var(--rule); }
-  .proof > div { padding: 20px 16px 0 0; display: flex; flex-direction: column-reverse; gap: 4px; }
+  /* Opening statement: no box, heading and subtext stacked together */
+  .statement { display: grid; gap: clamp(20px, 2vw, 28px); max-width: 940px; padding-block: clamp(8px, 2vw, 32px) clamp(32px, 4vw, 64px); }
+  .statement__title { font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem); line-height: 1.12; font-weight: 400; letter-spacing: -.015em; }
+  .statement__body { display: grid; gap: 24px; justify-items: start; max-width: 60ch; font-size: var(--fs-body-l); line-height: 1.6; color: var(--text-muted); }
+
+  /* Figures: display size, count up once when they scroll into view */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+  .proof > div { padding: clamp(20px, 2.5vw, 36px) 16px 0 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+  .proof dd { order: -1; }
   .proof dt { font-size: .875rem; color: var(--grey-text); }
-  .proof dd { margin: 0; font-size: var(--fs-display-s); font-weight: 500; color: var(--secondary-brown); }
-  @media (max-width: 767px) { .proof { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
+  .proof dd { margin: 0; font-size: clamp(3rem, 1.8rem + 4.4vw, 6.25rem); line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 767px) { .proof { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
 
   .pgrid { margin-top: clamp(32px, 3vw, 50px); display: grid; grid-template-columns: 302fr 465fr 113fr 352fr; grid-template-rows: 250px 250px; gap: 24px; }
   .pgrid__tile { display: grid; place-items: center; text-decoration: none; color: #fff; }
