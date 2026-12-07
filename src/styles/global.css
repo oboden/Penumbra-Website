@@ -54,9 +54,10 @@ p { margin: 0; text-wrap: pretty; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
   padding: 10px 20px; border-radius: 0; border: 1px solid var(--secondary-brown);
   background: var(--secondary-brown); color: var(--white); font: 500 1rem/1.2 var(--font-body);
-  text-decoration: none; cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease);
+  text-decoration: none; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
 }
-.btn:hover { background: #82663f; border-color: #82663f; }
+/* Hover: brand Sand with Forest text (white on Sand would fail contrast; Forest on Sand is about 8.8:1) */
+.btn:hover, .btn:focus-visible { background: var(--sand); border-color: var(--sand); color: var(--primary-green); }
 .btn--outline { background: var(--white); color: var(--primary-green); }
 .btn--outline:hover { background: var(--secondary-cream); border-color: var(--secondary-brown); }
 .btn--light { background: var(--white); color: var(--primary-green); border-color: var(--white); }
