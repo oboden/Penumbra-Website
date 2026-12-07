@@ -8,7 +8,7 @@ const overlay = path === "/";
 ---
 <header class:list={["nav", { "nav--overlay": overlay }]} data-nav>
   <div class="nav__inner">
-    <a href="/" class="nav__logo" aria-label="Penumbra home"><Logo class="nav__logo-color" />{overlay && <Logo class="nav__logo-white" variant="white" />}</a>
+    <a href="/" class="nav__logo" aria-label="Penumbra home"><Logo class="nav__logo-color" /><Logo class="nav__logo-white" variant="white" /></a>
     <nav aria-label="Main" class="nav__links">
       {mainNav.map((l) => (
         <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
@@ -66,8 +66,12 @@ const overlay = path === "/";
   .nav--overlay:not(.is-solid) .nav__links a:hover, .nav--overlay:not(.is-solid) .nav__links a[aria-current] { opacity: 1; }
   .nav--overlay:not(.is-solid) .nav__links a::after { background: var(--white); }
   .nav__logo :global(.nav__logo-white) { display: none; }
-  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-white) { display: inline-block; }
-  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-color) { display: none; }
+  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-white), .nav.is-dark .nav__logo :global(.nav__logo-white) { display: inline-block; }
+  .nav--overlay:not(.is-solid) .nav__logo :global(.nav__logo-color), .nav.is-dark .nav__logo :global(.nav__logo-color) { display: none; }
+
+  /* Over the dark footer the nav takes the footer's Forest colour */
+  .nav.is-dark { background: var(--primary-green); color: var(--white); box-shadow: none; }
+  .nav.is-dark .nav__links a::after { background: var(--white); }
   .nav__menu { display: none; background: none; border: 0; color: inherit; cursor: pointer; width: 44px; height: 44px; place-items: center; }
   .nav__burger { display: grid; gap: 5px; width: 22px; }
   .nav__burger span { height: 1.5px; background: currentColor; }
@@ -95,6 +99,9 @@ const overlay = path === "/";
     nav?.classList.toggle("is-solid", solid);
     // The hero has its own Start a Project button, so the floating one waits until the hero has scrolled away
     document.documentElement.classList.toggle("hero-in-view", !solid);
+    const footer = document.querySelector("footer");
+    // Turns dark once the footer fills most of the screen (it can be shorter than the screen, so it may never reach the nav)
+    nav?.classList.toggle("is-dark", !!footer && footer.getBoundingClientRect().top <= Math.max(navH, innerHeight * 0.4));
   };
   addEventListener("resize", onScroll);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
