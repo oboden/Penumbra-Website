@@ -1,0 +1,74 @@
+/* Penumbra design tokens, taken from the Figma file (WebsiteDeisgn page and its colour styles).
+   Change values here only. Older names (umbra, linen, brass...) are kept as aliases so every page follows. */
+:root {
+  /* Brand palette from the Penumbra Visual Identity Manual (p.12). It replaces the near-identical Figma swatches
+     (#030D0B, #967C5A, #F3F1EF...) because the brief says the brand guidelines win. */
+  --forest: #16342F;   /* text, headings */
+  --earth: #9B7B55;    /* buttons, icons, logo mark. Large text only: 3.7:1 on Mist */
+  --mist-brand: #F3F8F4;
+  --sage: #6F7F6F;     /* backgrounds or large text only */
+  --sand: #CCC6B9;     /* rules, quiet panels */
+  --sky: #B9CDD3;
+
+  /* Names the components use, mapped onto the brand palette */
+  --primary-green: var(--forest);
+  --green-70: var(--sage);
+  --secondary-brown: var(--earth);
+  --primary-light-green: var(--sage);
+  --primary-beige: var(--sand);
+  --secondary-cream: var(--mist-brand);   /* panels */
+  --mist: #EAF1EC;                        /* feature band, a step deeper than Mist */
+  --paper: var(--mist-brand);             /* testimonial and process bands */
+  --card: var(--mist-brand);
+  --grey-text: #3F524D;                   /* Forest at about 80%: passes 4.5:1 on white and Mist */
+  --white: #FFFFFF;
+  --label-text: #4B5D50;                  /* field labels: Sage darkened to pass 4.5:1 */
+
+  /* Aliases used across the site */
+  --umbra: var(--primary-green);
+  --umbra-soft: var(--green-70);
+  --linen: var(--white);
+  --limestone: var(--secondary-cream);
+  --stone: var(--primary-light-green);
+  --brass: var(--secondary-brown);
+  --line: var(--primary-beige);
+
+  /* Semantic */
+  --bg-page: var(--white);
+  --bg-panel: var(--secondary-cream);
+  --bg-dark: var(--primary-green);
+  --text: var(--primary-green);
+  --text-muted: var(--grey-text);
+  --text-on-dark: var(--white);
+  --rule: var(--primary-beige);
+
+  /* Type: Konstanz is the brand typeface (identity manual p.14). Manrope-like system sans as fallback. */
+  --font-display: "Konstanz", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Konstanz", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: "Konstanz", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-display-xl: clamp(2.5rem, 1.6rem + 3.2vw, 3.5rem);  /* 40 → 56 (hero) */
+  --fs-display-l: clamp(2rem, 1.5rem + 2vw, 3rem);          /* 32 → 48 */
+  --fs-display-m: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);  /* 28 → 36 */
+  --fs-display-s: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);      /* 24 → 32 (section heads) */
+  --fs-heading: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);    /* 20 → 24 */
+  --fs-body-l: 1.0625rem;                                   /* 17 */
+  --fs-body: 1rem;                                          /* 16 */
+  --fs-label: 0.75rem;                                      /* 12 */
+
+  /* Layout: 1440 frame, 80px margins */
+  --max-width: 1280px;
+  --gutter: 24px;
+  --page-margin: clamp(16px, 5.5vw, 80px);
+  --space-section: clamp(56px, 3rem + 3vw, 96px);
+  --space-xl: clamp(36px, 2rem + 1.5vw, 56px);
+  --space-l: clamp(24px, 1.25rem + 1vw, 40px);
+  --space-m: 24px;
+  --space-s: 16px;
+  --space-xs: 8px;
+  --nav-height: clamp(64px, 3.5rem + 1.6vw, 95px);
+  --radius-pill: 0;
+
+  --shadow-float: 6px 6px 30px rgba(0, 0, 0, 0.1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -1,0 +1,14 @@
+---
+// Penumbra logo from the Visual Identity Manual: master signature (mark + PENUMBRA + INTERIOR DESIGN) by default,
+// primary lockup on small screens where the tagline would be too small to read. Never recolour or stretch.
+const { class: cls = "" } = Astro.props;
+---
+<picture class={`logo ${cls}`}>
+  <source media="(max-width: 479px)" srcset="/brand/penumbra-primary-lockup-color.svg" />
+  <img src="/brand/penumbra-master-signature-color.svg" alt="Penumbra Interior Design" width="426" height="101" />
+</picture>
+<style>
+  .logo { display: inline-block; line-height: 0; }
+  .logo img { width: clamp(160px, 12vw, 200px); height: auto; }
+  @media (max-width: 479px) { .logo img { width: 128px; } }
+</style>

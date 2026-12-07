@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { whatsappHref } from "../data/site";
+---
+<Base title="Penumbra Living" description="The pieces we finish our spaces with, now for your home. Bedding coming soon.">
+  <section class="living">
+    <div class="ph living__img" data-label="Bedding detail photograph"></div>
+    <div class="living__text">
+      <p class="label">Penumbra Living · Coming soon</p>
+      <h1 class="display-l">The pieces we finish our spaces with, <span class="italic">now for your home.</span></h1>
+      <p class="body-l muted">Our first collection is bedding. Leave your email and we’ll tell you when it’s ready.</p>
+      <form class="signup" action="/api/living-signup" method="post">
+        <label for="ls-email" class="label">Email</label>
+        <div class="signup__row"><input id="ls-email" name="email" type="email" required autocomplete="email" /><button class="btn" type="submit">Notify me</button></div>
+      </form>
+      <a href={whatsappHref} class="text-link" target="_blank" rel="noopener" data-track="whatsapp_click">Or ask us on WhatsApp <span class="arrow">→</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .living { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--nav-height)); background: var(--mist); }
+  .living__text { display: grid; gap: var(--space-m); align-content: center; padding: var(--space-xl) var(--page-margin); max-width: 640px; }
+  .signup { display: grid; gap: 8px; }
+  .signup__row { display: flex; gap: 10px; }
+  .signup input { flex: 1; font: 400 1rem var(--font-body); padding: 10px 12px; min-height: 44px; border: 0; border-bottom: 1px solid var(--primary-green); background: #fff; }
+  @media (max-width: 899px) { .living { grid-template-columns: 1fr; } .living__img { aspect-ratio: 4/3; } .signup__row { flex-direction: column; } }
+</style>

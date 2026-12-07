@@ -1,0 +1,126 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, whatsappHref } from "../data/site";
+import PageHeader from "../components/PageHeader.astro";
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const opt = (list: string[]) => list;
+---
+<Base title="Start a Project" description="Tell Penumbra what you’re planning. We’ll reply within two working days.">
+  <PageHeader label="Start a Project" />
+  <section class="container lead">
+    <h1 class="display-m">Let’s talk about your space.</h1>
+    <p class="muted">Tell us what you’re planning. We’ll reply within two working days to arrange a conversation.</p>
+    <div class="lead__btns">
+      <a href={whatsappHref} class="btn" target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a>
+      <a href={`mailto:${site.email}`} class="btn btn--outline">Email {site.email}</a>
+    </div>
+  </section>
+  <section class="container start">
+    <div class="start__intro">
+      <h2 class="display-s">Our office location</h2>
+      <p class="start__city">Lagos, Nigeria</p>
+      <p class="muted">{site.address}<br />{site.hours}</p>
+      <div class="ph start__map" data-label="Map embed (add once the address is confirmed)"></div>
+    </div>
+
+    <form class="form" id="enquiry" action="/api/enquiry" method="post" enctype="multipart/form-data" novalidate>
+      <p class="muted small">Fields marked * are required.</p>
+      <fieldset>
+        <legend class="label">About you</legend>
+        <label>Name *<input name="name" required autocomplete="name" /></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label>Preferred contact method *
+          <select name="contact_method" required><option value="">Choose one</option>{opt(["WhatsApp","Phone call","Email"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Country of residence *<input name="country" required autocomplete="country-name" /></label>
+      </fieldset>
+      <fieldset>
+        <legend class="label">The project</legend>
+        <label>Project city and area *<input name="location" required placeholder="e.g. Ikoyi, Lagos" /></label>
+        <label>Project type *
+          <select name="project_type" required><option value="">Choose one</option>{opt(["Residential","Hospitality","Commercial"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Service needed *
+          <select name="service" required><option value="">Choose one</option>{opt(["Design Only","Design + Procurement","Turnkey Project Delivery","Hospitality & Developer FF&E","Not sure"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Property status
+          <select name="property_status"><option value="">Choose one</option>{opt(["I own it","I’m buying it","Leased / rented","Development for sale or let"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Project stage
+          <select name="project_stage"><option value="">Choose one</option>{opt(["Planning","Under construction","Completed shell","Renovation"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Approximate size or number of rooms<input name="size" placeholder="e.g. 4-bedroom duplex, 350 m²" /></label>
+        <label>Target timeline
+          <select name="timeline"><option value="">Choose one</option>{opt(["As soon as possible","Within 3 months","3 to 6 months","6 to 12 months","More than 12 months","Not sure yet"]).map((o) => <option>{o}</option>)}</select></label>
+        <label>Indicative budget
+          <select name="budget"><option value="">Choose one</option>{opt(["Band 1 (to be confirmed)","Band 2 (to be confirmed)","Band 3 (to be confirmed)","Band 4 (to be confirmed)","Prefer to discuss"]).map((o) => <option>{o}</option>)}</select></label>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Your brief</legend>
+        <label class="full">Tell us about the project *<textarea name="brief" rows="6" required></textarea></label>
+        <label class="full">Drawings or photos (PDF, JPG, PNG or DWG, up to 20 MB in total)
+          <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg" /></label>
+        <label class="full">How did you hear about Penumbra?
+          <select name="heard"><option value="">Choose one</option>{opt(["Instagram","Referral from a friend or client","Google search","Architect or partner","Press","Other"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="check full"><input type="checkbox" name="consent" required /> I agree to Penumbra storing these details to respond to my enquiry, as set out in the <a href="/privacy/">Privacy Notice</a>. *</label>
+      </fieldset>
+      <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
+      <p class="form__error" role="alert" hidden></p>
+      <button class="btn" type="submit">Send enquiry</button>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <p class="label">Enquiry received</p>
+      <h2 class="display-m">Thank you. We’ll be in touch within two working days to arrange a conversation.</h2>
+    </div>
+  </section>
+  {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+<style>
+  .lead { text-align: center; display: grid; gap: 16px; justify-items: center; padding-block: var(--space-section) var(--space-xl); max-width: calc(860px + 2 * var(--page-margin)); }
+  .lead__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 45px; margin-top: 12px; }
+  .start { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-xl) clamp(32px, 5vw, 64px); padding-bottom: var(--space-section); }
+  .start__intro { display: grid; gap: 14px; align-content: start; position: sticky; top: calc(var(--nav-height) + 32px); }
+  .start__city { font-size: 1.5rem; font-weight: 500; }
+  .start__map { aspect-ratio: 4 / 3; margin-top: 8px; }
+  .small { font-size: .875rem; }
+  .form { display: grid; gap: var(--space-l); }
+  fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gutter); }
+  legend { padding: 0 0 4px; float: left; grid-column: 1 / -1; }
+  label { display: grid; gap: 4px; font-size: .875rem; color: var(--label-text); }
+  legend { color: var(--primary-green); font-weight: 500; }
+  label.full { grid-column: 1 / -1; }
+  input, select, textarea { font: 400 1rem var(--font-body); color: var(--text); background: #fff; border: 0; border-bottom: 1px solid var(--primary-green); border-radius: 0; padding: 10px 0; min-height: 44px; width: 100%; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-bottom-color: var(--secondary-brown); box-shadow: 0 1px 0 var(--secondary-brown); }
+  input[type="file"] { background: var(--secondary-cream); border: 1px dashed var(--primary-beige); padding: 12px; }
+  textarea { border: 1px solid var(--primary-beige); padding: 12px; }
+  .check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }
+  .check input { width: 20px; min-height: 20px; margin-top: 2px; }
+  .hp { position: absolute; left: -9999px; }
+  .form__error { color: #8a2a1a; }
+  .done { grid-column: 2; display: grid; gap: 16px; align-content: start; }
+  .done[hidden] { display: none; }
+  @media (max-width: 899px) { .start { grid-template-columns: 1fr; } .start__intro { position: static; } .done { grid-column: 1; } }
+  @media (max-width: 599px) { fieldset { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#enquiry")!;
+  const err = form.querySelector<HTMLElement>(".form__error")!;
+  const done = document.querySelector<HTMLElement>("#done")!;
+  const MAX = 20 * 1024 * 1024;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const files = (form.elements.namedItem("files") as HTMLInputElement).files;
+    const total = files ? [...files].reduce((s, f) => s + f.size, 0) : 0;
+    if (total > MAX) { err.textContent = "Files are over 20 MB in total. Please send fewer or smaller files, or share a link in your brief."; err.hidden = false; return; }
+    const btn = form.querySelector("button")!; btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      if (!res.ok) throw new Error(await res.text());
+      form.hidden = true; done.hidden = false; done.focus();
+      (window as any).gtag?.("event", "form_submit", { form: "start_a_project" });
+    } catch {
+      err.textContent = "Something went wrong sending your enquiry. Please try again, or message us on WhatsApp.";
+      err.hidden = false; btn.disabled = false; btn.textContent = "Send enquiry";
+    }
+  });
+</script>

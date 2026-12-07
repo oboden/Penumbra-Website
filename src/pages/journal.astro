@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+const cats = ["All","Why This Works","Material Matters","The Making Of","Inside the Brief","Penumbra Notes"];
+const posts = [
+  ["How we choose finishes for Lagos humidity","Material Matters"],
+  ["What a turnkey project actually includes","Inside the Brief"],
+  ["Building a home in Nigeria from abroad: what to expect","Penumbra Notes"],
+];
+---
+<Base title="Journal" description="Notes from the Penumbra studio.">
+  <PageHeader label="Journal" title="Notes from the studio." intro="Why things work, the materials we trust and how our projects come together." />
+  <section class="container blog">
+    <div>
+      <h2 class="blog__h">Recent posts</h2>
+      <ul class="posts">
+        {posts.map(([t, c]) => (
+          <li class="reveal">
+            <a href="#" class="post">
+              <div class="ph post__img" data-label="Cover"></div>
+              <div class="post__text">
+                <span class="chip">{c}</span>
+                <h3 class="post__t">{t}</h3>
+                <p class="post__d">Date</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <aside class="side">
+      <label class="field">
+        <span>Categories</span>
+        <select data-cat>{cats.map((c) => <option>{c}</option>)}</select>
+      </label>
+      <h2 class="side__h">Recent posts</h2>
+      <ul class="side__list">{posts.map(([t]) => <li><a href="#">{t}</a><span>Date</span></li>)}</ul>
+    </aside>
+  </section>
+  <p class="container muted note">Launch topics are suggestions from the content doc and still need Penumbra’s confirmation.</p>
+  <div class="section"></div>
+</Base>
+<style>
+  .blog { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-xl) clamp(32px, 5vw, 80px); max-width: calc(1060px + 2 * var(--page-margin)); }
+  .blog__h { font-size: 1.75rem; font-weight: 500; margin-bottom: 40px; }
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .post { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px 14px; background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,.06); text-decoration: none; height: 100%; }
+  .post__img { aspect-ratio: 178 / 276; }
+  .post__text { display: grid; gap: 12px; align-content: start; padding-top: 12px; }
+  .chip { justify-self: start; background: var(--secondary-cream); font-size: .75rem; padding: 2px 10px; }
+  .post__t { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+  .post__d, .side__list span { font-size: .8125rem; color: var(--grey-text); }
+  .side { display: grid; gap: 32px; align-content: start; padding-top: 72px; }
+  .side__h { font-size: 1.5rem; font-weight: 500; }
+  .side__list { list-style: none; margin: -12px 0 0; padding: 0; display: grid; gap: 20px; }
+  .side__list li { display: grid; gap: 8px; }
+  .side__list a { text-decoration: none; font-weight: 500; }
+  .note { margin-top: var(--space-l); font-size: .875rem; }
+  @media (max-width: 1099px) { .posts { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) { .blog { grid-template-columns: 1fr; } .side { padding-top: 0; } }
+  @media (max-width: 459px) { .post { grid-template-columns: 1fr; } .post__img { aspect-ratio: 4 / 3; } }
+</style>

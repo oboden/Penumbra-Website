@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { projects } from "../../data/projects";
+const filters = [["all","All"],["residential","Residential"],["hospitality","Hospitality"],["commercial","Commercial"],["in-progress","In progress"]];
+const spans = [7, 5, 5, 7, 6, 6];
+---
+<Base title="Projects" description="Homes, hotels and workplaces Penumbra has taken from brief to completion.">
+  <PageHeader label="Our projects" title="Our work." intro="Each project starts with a brief and ends with a space ready to use." />
+  <section class="container">
+    <div class="filters" role="group" aria-label="Filter projects">
+      {filters.map(([v, l], i) => <button type="button" class="filter" data-filter={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+    </div>
+    <ul class="grid">
+      {projects.map((p) => (
+        <li class="card reveal" data-type={p.type.toLowerCase()} data-status="completed">
+          <a href={`/projects/${p.slug}/`} class="card__tile ph" data-label={`Photo: ${p.name}`}>
+            <span class="card__name">{p.name}</span>
+          </a>
+          <p class="card__meta">{p.type} · {p.city} · {p.year}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="empty muted" hidden>No projects in this category yet.</p>
+  </section>
+  <div class="section"></div>
+</Base>
+<style>
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-bottom: var(--space-l); }
+  .filter { background: none; border: 0; padding: 10px 0; font: 500 .75rem var(--font-body); text-transform: uppercase; letter-spacing: .04em; color: var(--grey-text); cursor: pointer; border-bottom: 1px solid transparent; }
+  .filter[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--secondary-brown); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { display: grid; gap: 10px; }
+  .card__tile { aspect-ratio: 411 / 320; display: grid; place-items: center; text-decoration: none; color: #fff; }
+  .card__tile::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); transition: background .4s var(--ease); }
+  .card__tile:hover::before { background: rgba(0,0,0,.35); }
+  .card__name { position: relative; text-transform: uppercase; font-weight: 500; letter-spacing: .02em; }
+  .card__meta { font-size: .875rem; color: var(--grey-text); }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 559px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>(".card");
+  const empty = document.querySelector<HTMLElement>(".empty");
+  const apply = (f: string) => {
+    let shown = 0;
+    cards.forEach((c) => { const ok = f === "all" || c.dataset.type === f || c.dataset.status === f; c.hidden = !ok; if (ok) shown++; });
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+    if (empty) empty.hidden = shown > 0;
+  };
+  btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter!)));
+  const q = new URLSearchParams(location.search).get("type"); if (q) apply(q);
+</script>

@@ -1,0 +1,114 @@
+---
+// Services: layout follows the Figma "Ourservices-desktop" frame (banner, two-column intro, accordion + image, process timeline).
+// Copy from the Content & Direction doc. The brief lists four services; this uses the content doc's three. To confirm with Penumbra.
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+const services = [
+  { t: "Design & Consultancy", covers: "Interior and exterior design, space planning, concepts, colour, lighting, material and finish selection, furniture selection.", line: "Spaces shaped around you, the property and how it will be used." },
+  { t: "Project Management & Execution", covers: "Planning, contractor and artisan coordination, site supervision, renovation, fit-outs, scheduling and issue resolution.", line: "We run the site so you don’t have to." },
+  { t: "Procurement & Completion", covers: "Furniture and custom pieces, lighting, appliances, sanitary ware, finishes, fabrics, art, bedding, styling, snagging and handover.", line: "Every item sourced, checked and installed until the space is ready to use." },
+];
+const ways = ["Design Only", "Design + Procurement", "Full Turnkey", "Turnkey for Clients Abroad"];
+const sectors = [
+  ["Residential", "Private homes, villas, penthouses"],
+  ["Hospitality", "Hotels, restaurants, spas"],
+  ["Commercial", "Offices, executive and staff accommodation"],
+];
+const steps = [
+  { t: "Listen & brief", icon: "M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" },
+  { t: "Design & plan", icon: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" },
+  { t: "Source & build", icon: "M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6" },
+  { t: "Finish & hand over", icon: "M5 12l4 4L19 6" },
+];
+---
+<Base title="Services" description="Design, project management and procurement, delivered by one team.">
+  <PageHeader label="Services" title="One team. Every part of the project." intro="Most projects involve a designer, a contractor, several suppliers and dozens of artisans. We bring them together under one team, so the space you approved is the space you receive." />
+
+  <section class="container svc">
+    <div class="svc__list">
+      <h2 class="svc__h">Our services</h2>
+      {services.map((s, i) => (
+        <details class="acc" open={i === 0}>
+          <summary><span>{s.t}</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body">
+            <p class="acc__line">{s.line}</p>
+            <p>{s.covers}</p>
+          </div>
+        </details>
+      ))}
+      <p class="svc__note">Architectural services are delivered with trusted partners where a project needs them.</p>
+      <a href="/start-a-project/" class="btn btn--outline svc__cta" data-track="start_project_click">Start a Project
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.4 6 20 12l-5.6 6M4 12h15.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="svc__img ph" data-label="Photo: a finished living space"></div>
+  </section>
+
+  <section class="section container ways">
+    <div>
+      <h2 class="display-s">Ways to work with us</h2>
+      <p class="muted">Choose how much of the project you’d like us to take on.</p>
+    </div>
+    <ul class="ways__list">{ways.map((w) => <li>{w}</li>)}</ul>
+    <ul class="sectors">{sectors.map(([t, d]) => <li><p class="sectors__t">{t}</p><p class="muted">{d}</p></li>)}</ul>
+  </section>
+
+  <section class="section process">
+    <div class="container">
+      <h2 class="sec-title">Our process</h2>
+      <ol class="timeline">
+        {steps.map((s) => (
+          <li>
+            <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="timeline__t">{s.t}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="center"><a href="/approach/" class="btn btn--outline">See our approach</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) clamp(24px, 4vw, 56px); padding-bottom: var(--space-section); align-items: start; max-width: calc(1120px + 2 * var(--page-margin)); }
+  .svc__list { display: grid; align-content: start; }
+  .svc__h { font-size: 1.5rem; font-weight: 500; margin-bottom: 16px; }
+  .acc { border-bottom: 1px solid transparent; }
+  .acc[open] summary { border-bottom-color: var(--primary-green); }
+  .acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 8px; text-transform: uppercase; font-size: .875rem; font-weight: 500; letter-spacing: .02em; border-bottom: 1px solid transparent; min-height: 44px; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc__icon { width: 14px; height: 14px; position: relative; flex: none; }
+  .acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid currentColor; }
+  .acc__icon::after { transform: rotate(90deg); transition: transform .3s var(--ease); }
+  .acc[open] .acc__icon::after { transform: rotate(0deg); }
+  .acc__body { padding: 16px 8px 16px 24px; display: grid; gap: 8px; line-height: 1.65; }
+  .acc__line { font-weight: 500; }
+  .svc__note { margin-top: 20px; font-size: .875rem; color: var(--grey-text); }
+  .svc__cta { justify-self: start; margin-top: 24px; }
+  .svc__img { aspect-ratio: 460 / 484; }
+
+  .ways { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(24px, 5vw, 80px); border-top: 1px solid var(--primary-beige); }
+  .ways > div { display: grid; gap: 10px; align-content: start; }
+  .ways__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ways__list li { background: var(--secondary-cream); padding: 18px 20px; font-weight: 500; }
+  .sectors { grid-column: 2; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sectors li { border-top: 1px solid var(--primary-green); padding-top: 12px; display: grid; gap: 4px; font-size: .9375rem; }
+  .sectors__t { font-weight: 500; }
+
+  .process { background: var(--paper); }
+  .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
+  .timeline { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; border-top: 2px solid var(--primary-green); }
+  .timeline li { display: grid; justify-items: center; text-align: center; position: relative; }
+  .timeline__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e2e2df; }
+  .timeline li::after { content: ""; order: 1; height: 56px; border-left: 2px dashed var(--primary-green); margin-top: 6px; }
+  .timeline__t { order: 2; margin-top: 12px; font-size: .9375rem; }
+  @media (max-width: 767px) { .svc, .ways { grid-template-columns: 1fr; } .sectors { grid-column: 1; grid-template-columns: 1fr; } .svc__img { order: -1; aspect-ratio: 4/3; } }
+  @media (max-width: 599px) {
+    .ways__list { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; gap: 24px; }
+    .timeline::before { left: 18px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--primary-green); }
+    .timeline li { grid-template-columns: 36px 1fr; justify-items: start; align-items: center; gap: 16px; text-align: left; }
+    .timeline li::after { display: none; }
+    .timeline__t { margin: 0; }
+  }
+</style>

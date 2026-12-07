@@ -1,0 +1,90 @@
+---
+// Case study: opening follows the Figma "Project details" frame (text + specs left, image right, masonry gallery),
+// with the brief's required sections (brief, scope, key decisions, Penumbra Standard, client quote, next project).
+import Base from "../../layouts/Base.astro";
+import { projects } from "../../data/projects";
+export function getStaticPaths() { return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } })); }
+const { p, next } = Astro.props;
+const decisions = [1, 2, 3];
+const specs = [["Area", "To confirm"], ["Location", `${p.city}, Nigeria`], ["Date", String(p.year)], ["Type", p.kind]];
+---
+<Base title={p.name} description={`${p.name}: ${p.kind}, ${p.city}. A Penumbra case study.`}>
+  <section class="container open">
+    <div class="open__text">
+      <a href="/projects/" class="text-link">More projects to love <span class="arrow">→</span></a>
+      <p class="label">{p.city}, Nigeria</p>
+      <h1 class="open__title">{p.name}</h1>
+      <div class="open__brief">
+        <p class="open__h">The brief</p>
+        <p>Two to three sentences on what the client needed. Placeholder until the project story is written.</p>
+      </div>
+      <dl class="specs">{specs.map(([k, v]) => <div><dt>{k}:</dt><dd>{v}</dd></div>)}</dl>
+      <ul class="tags" aria-label="Our scope">{["Design","Procurement","Project management","Execution","Styling"].map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <div class="open__img ph" data-label="Opening image"></div>
+  </section>
+
+  <section class="section container">
+    <div class="masonry">{[1,2,3,4,5,6,7,8].map((n) => <div class={`ph m${n}`} data-label={`Gallery ${n}`}></div>)}</div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <h2 class="sec-title">Why this works</h2>
+      <div class="decisions">
+        {decisions.map((n) => (
+          <article class="dcard reveal">
+            <div class="ph dcard__img" data-label={`Decision ${n} image`}></div>
+            <div class="dcard__meta"><p class="dcard__t">Decision title</p><p>A short note on a material, layout or lighting choice and why it works.</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section container standard">
+    <p class="label">The Penumbra Standard on this project</p>
+    <p class="display-s reveal">One problem we caught or corrected, told in a few sentences.</p>
+    <figure class="quote">
+      <blockquote>“A short quote from the client.”</blockquote>
+      <figcaption>Client name or initials</figcaption>
+    </figure>
+  </section>
+
+  <section class="container next">
+    <a href={`/projects/${next.slug}/`} class="text-link">Next project: {next.name} <span class="arrow">→</span></a>
+    <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+  </section>
+</Base>
+<style>
+  .open { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) clamp(32px, 6vw, 100px); padding-block: var(--space-xl) var(--space-section); align-items: start; }
+  .open__text { display: grid; gap: 18px; justify-items: start; padding-top: 8px; }
+  .open__title { font-size: var(--fs-display-s); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; margin-top: -6px; }
+  .open__brief { display: grid; gap: 6px; max-width: 46ch; line-height: 1.7; }
+  .open__h { font-weight: 500; }
+  .specs { margin: 0; display: grid; gap: 8px; }
+  .specs div { display: flex; gap: 6px; font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; }
+  .specs dd { margin: 0; }
+  .tags { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { border: 1px solid var(--primary-beige); padding: 4px 10px; font-size: .8125rem; }
+  .open__img { aspect-ratio: 516 / 590; }
+
+  .masonry { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(44px, 5.4vw, 64px); gap: 18px; max-width: 1150px; margin-inline: auto;
+    grid-template-areas: "a a b b c c" "a a b b c c" "d d b b c c" "d d b b c c" "d d b b e e" "d d b b e e" "f f f g g g" "f f f g g g" "f f f g g g"; }
+  .m1 { grid-area: a; } .m2 { grid-area: b; } .m3 { grid-area: c; } .m4 { grid-area: d; } .m5 { grid-area: e; } .m6 { grid-area: f; } .m7 { grid-area: g; } .m8 { display: none; }
+  @media (max-width: 599px) { .masonry { grid-template-columns: 1fr 1fr; gap: 12px; grid-template-areas: "a b" "d b" "d c" "e c" "f f" "g g"; grid-auto-rows: 120px; } }
+
+  .band { background: var(--mist); }
+  .decisions { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); max-width: 1060px; margin-inline: auto; }
+  .dcard { border: 20px solid var(--white); background: var(--white); }
+  .dcard__img { aspect-ratio: 273 / 300; }
+  .dcard__meta { padding-top: 18px; display: grid; gap: 4px; font-size: .9375rem; }
+  .dcard__t { font-weight: 500; font-size: 1rem; }
+
+  .standard { display: grid; gap: 16px; max-width: calc(820px + 2 * var(--page-margin)); text-align: center; justify-items: center; }
+  .quote { margin: 24px 0 0; padding: 24px; background: var(--secondary-cream); display: grid; gap: 8px; }
+  .quote blockquote { margin: 0; font-size: 1.25rem; font-weight: 500; }
+  .quote figcaption { font-size: .875rem; color: var(--grey-text); }
+  .next { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 48px; padding-bottom: var(--space-section); }
+  @media (max-width: 767px) { .open, .decisions { grid-template-columns: 1fr; } }
+</style>

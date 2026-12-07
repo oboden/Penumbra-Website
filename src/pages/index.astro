@@ -1,0 +1,275 @@
+---
+// Home: layout follows the Figma "Landing page-desktop" frame; copy from the Content & Direction doc.
+import Base from "../layouts/Base.astro";
+import { getFeaturedProjects } from "../lib/content";
+import { whatsappHref } from "../data/site";
+const featured = (await getFeaturedProjects()).slice(0, 5);
+const services = [
+  { title: "Design & Consultancy", text: "Space planning, concepts, materials, lighting and furniture, shaped around how the space will be used." },
+  { title: "Project Management & Execution", text: "Contractors, artisans, schedules and site supervision, coordinated by one team." },
+  { title: "Procurement & Completion", text: "Sourcing, custom furniture, installation, styling and snagging, until the space is ready to use." },
+];
+const steps = [
+  { t: "Listen & brief", icon: "M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" },
+  { t: "Design & plan", icon: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" },
+  { t: "Source & build", icon: "M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6" },
+  { t: "Finish & hand over", icon: "M5 12l4 4L19 6" },
+];
+const slides = [
+  { src: "/images/hero-living.jpg", alt: "Living room with a grey sofa, timber coffee table and tall windows", caption: "Placeholder image from the Figma file" },
+];
+---
+<Base description="Design, procurement and project delivery for homes, hotels and workplaces, from the first brief to the final handover.">
+  <!-- Hero slider -->
+  <section class="hero on-dark" aria-label="Introduction">
+    <div class="hero__slides">
+      {slides.map((s, i) => (
+        <img src={s.src} alt={s.alt} class:list={["hero__img", { "is-active": i === 0 }]} width="1440" height="759" fetchpriority={i === 0 ? "high" : "auto"} />
+      ))}
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <p class="label">Interior design · Procurement · Project delivery</p>
+      <h1 class="display-xl reveal">We’ll take it from here.</h1>
+      <p class="hero__sub reveal">Design, procurement and project delivery for homes, hotels and workplaces, from the first brief to the final handover.</p>
+    </div>
+    {slides.length > 1 && (
+      <div class="hero__dots" role="tablist" aria-label="Choose a project">
+        {slides.map((_, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} aria-label={`Slide ${i + 1}`}></button>)}
+      </div>
+    )}
+  </section>
+
+  <!-- Intro panel (Figma cream box) with the belief line -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="intro">
+        <h2 class="display-s reveal">Good design matters. The way it is delivered matters just as much.</h2>
+        <div class="intro__body reveal">
+          <p>Penumbra brings design, procurement, project management and execution together. You work with one team that understands the vision, runs the process and takes responsibility for the finished space.</p>
+          <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+        </div>
+      </div>
+      <dl class="proof" aria-label="Penumbra in numbers">
+        <div><dt>Years delivering spaces</dt><dd aria-label="To be confirmed">—</dd></div>
+        <div><dt>Projects completed</dt><dd aria-label="To be confirmed">—</dd></div>
+        <div><dt>Cities</dt><dd aria-label="To be confirmed">—</dd></div>
+        <div><dt>Team from brief to handover</dt><dd>1</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Our projects: Figma asymmetric grid -->
+  <section class="section">
+    <div class="container">
+      <h2 class="sec-title">Our projects</h2>
+      <div class="pgrid">
+        {featured.map((p, i) => (
+          <a href={`/projects/${p.slug}/`} class={`pgrid__tile pgrid__tile--${i + 1} ph reveal`} data-label={`Photo: ${p.name}`}>
+            <span class="pgrid__name">{p.name}</span>
+          </a>
+        ))}
+      </div>
+      <div class="center"><a href="/projects/" class="btn btn--outline">View all our projects</a></div>
+    </div>
+  </section>
+
+  <!-- What we do: Figma "Art" band (text card + image + three framed cards) -->
+  <section class="section band-mist">
+    <div class="container">
+      <h2 class="sec-title">What we do</h2>
+      <div class="feature">
+        <div class="feature__card reveal">
+          <h3 class="display-s">One team. Every part of the project.</h3>
+          <p>From the first sketch to the last cushion, the same people see your project through. No hand-offs between a designer, a contractor and a supplier.</p>
+        </div>
+        <div class="feature__img ph" data-label="Photo: team on site or a finished room"></div>
+      </div>
+      <div class="cards3">
+        {services.map((s) => (
+          <a href="/services/" class="frame-card reveal">
+            <div class="frame-card__img ph" data-label={`Photo: ${s.title}`}></div>
+            <div class="frame-card__meta"><p class="frame-card__t">{s.title}</p><p class="frame-card__s">{s.text}</p></div>
+          </a>
+        ))}
+      </div>
+      <div class="center"><a href="/services/" class="btn btn--outline">See all services</a></div>
+    </div>
+  </section>
+
+  <!-- The Penumbra Standard + how we work (Figma "Our process" timeline) -->
+  <section class="section">
+    <div class="container standard">
+      <p class="label">The Penumbra Standard</p>
+      <h2 class="display-m reveal">Doing the job properly comes before doing it quickly.</h2>
+      <p class="muted">A dining table arrived with a finish that didn’t match the approved sample. We sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
+    </div>
+  </section>
+  <section class="section band-paper">
+    <div class="container">
+      <h2 class="sec-title">How we work</h2>
+      <ol class="timeline">
+        {steps.map((s) => (
+          <li>
+            <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="timeline__t">{s.t}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="center"><a href="/approach/" class="btn btn--outline">See our approach</a></div>
+    </div>
+  </section>
+
+  <!-- Journal: Figma blog section -->
+  <section class="section">
+    <div class="container journal">
+      <div class="journal__intro">
+        <h2 class="display-s">From the Journal</h2>
+        <p>Why things work, the materials we trust and how our projects come together.</p>
+      </div>
+      <article class="jcard reveal">
+        <p class="label">Material Matters</p>
+        <h3 class="heading">Article title to come</h3>
+        <p>The first Journal articles will be written by the Penumbra team. This card shows where they will appear.</p>
+        <a href="/journal/" class="text-link">Read more <span class="arrow">→</span></a>
+      </article>
+      <article class="jcard reveal">
+        <p class="label">Inside the Brief</p>
+        <h3 class="heading">Article title to come</h3>
+        <p>Each article gets a category, a cover image and a short summary like this one.</p>
+        <a href="/journal/" class="text-link">Read more <span class="arrow">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Testimonials: Figma "Our clients trust us" band -->
+  <section class="section trust">
+    <div class="container">
+      <h2 class="display-s trust__title">Our clients trust us</h2>
+      <div class="trust__row">
+        {[1, 2, 3].map(() => (
+          <figure class="tcard">
+            <figcaption>Client name · Project type · City</figcaption>
+            <blockquote>
+              <p class="tcard__h">Testimonial to come</p>
+              <p>Penumbra is collecting two or three client quotes, including one from a client abroad.</p>
+            </blockquote>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="intro intro--closing">
+        <h2 class="display-s">Have a space in mind?</h2>
+        <div class="intro__body">
+          <p>Tell us about it. We’ll handle the rest.</p>
+          <div class="row">
+            <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+            <a href={whatsappHref} class="text-link" target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-sm { padding-block: clamp(40px, 2rem + 2vw, 80px); }
+  .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .band-mist { background: var(--mist); }
+  .band-paper { background: var(--paper); }
+
+  .hero { position: relative; height: min(796px, calc(100svh - var(--nav-height) + 40px)); min-height: 480px; display: flex; align-items: center; color: var(--white); overflow: hidden; margin-top: 10px; }
+  .hero__slides, .hero__img { position: absolute; inset: 0; }
+  .hero__img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .hero__img.is-active { opacity: 1; }
+  .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.15) 65%); }
+  @media (max-width: 767px) { .hero { align-items: flex-end; padding-bottom: 40px; } .hero__shade { background: linear-gradient(0deg, rgba(0,0,0,.65), rgba(0,0,0,.1) 75%); } }
+  .hero__content { position: relative; display: grid; gap: 14px; max-width: calc(1040px + 2 * var(--page-margin)); margin-inline: 0; }
+  .hero__content h1 { color: var(--secondary-cream); }
+  .hero__sub { max-width: 46ch; color: var(--secondary-cream); font-size: 1.0625rem; }
+  .hero__dots { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; gap: 12px; }
+  .hero__dots button { width: 23px; height: 23px; border-radius: 50%; border: 1px solid #fff; background: transparent; padding: 0; cursor: pointer; }
+  .hero__dots button[aria-selected="true"] { background: radial-gradient(circle, #fff 0 6px, transparent 6.5px); }
+  @media (max-width: 599px) { .hero { margin-top: 0; } }
+
+  .intro { background: var(--secondary-cream); display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-l) clamp(24px, 4vw, 56px); padding: clamp(28px, 4vw, 54px) clamp(24px, 10vw, 129px); align-items: center; }
+  .intro h2 { max-width: 15ch; }
+  .intro__body { display: grid; gap: 27px; justify-items: start; max-width: 572px; }
+  @media (max-width: 767px) { .intro { grid-template-columns: 1fr; } }
+
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: 24px 0 0; border-top: 1px solid var(--rule); }
+  .proof > div { padding: 20px 16px 0 0; display: flex; flex-direction: column-reverse; gap: 4px; }
+  .proof dt { font-size: .875rem; color: var(--grey-text); }
+  .proof dd { margin: 0; font-size: var(--fs-display-s); font-weight: 500; color: var(--secondary-brown); }
+  @media (max-width: 767px) { .proof { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
+
+  .pgrid { margin-top: clamp(32px, 3vw, 50px); display: grid; grid-template-columns: 302fr 465fr 113fr 352fr; grid-template-rows: 250px 250px; gap: 24px; }
+  .pgrid__tile { display: grid; place-items: center; text-decoration: none; color: #fff; }
+  .pgrid__tile::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); transition: background .4s var(--ease); }
+  .pgrid__tile:hover::before { background: rgba(0,0,0,.35); }
+  .pgrid__name { position: relative; text-transform: uppercase; font-weight: 500; letter-spacing: .02em; }
+  .pgrid__tile--1 { grid-row: 1 / span 2; }
+  .pgrid__tile--2 { grid-column: 2; }
+  .pgrid__tile--3 { grid-column: 3 / span 2; }
+  .pgrid__tile--4 { grid-column: 2 / span 2; grid-row: 2; }
+  .pgrid__tile--5 { grid-column: 4; grid-row: 2; }
+  @media (max-width: 899px) {
+    .pgrid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; gap: 16px; }
+    .pgrid__tile { grid-column: auto !important; grid-row: auto !important; }
+    .pgrid__tile--1 { grid-column: 1 / -1 !important; }
+  }
+  @media (max-width: 499px) { .pgrid { grid-template-columns: 1fr; } }
+
+  .feature { margin-top: clamp(32px, 4vw, 60px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1060px; margin-inline: auto; }
+  .feature__card { background: var(--white); padding: clamp(24px, 3vw, 40px) 33px; display: grid; gap: 8px; align-content: center; min-height: 240px; }
+  .feature__img { min-height: 240px; }
+  .cards3 { margin: 50px auto 0; max-width: 1060px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); }
+  .frame-card { border: 20px solid var(--white); background: var(--white); text-decoration: none; display: grid; }
+  .frame-card__img { aspect-ratio: 273 / 314; }
+  .frame-card__meta { padding: 18px 4px 4px; display: grid; gap: 4px; }
+  .frame-card__t { font-weight: 500; }
+  .frame-card__s { font-size: .875rem; color: var(--grey-text); }
+  @media (max-width: 767px) { .feature, .cards3 { grid-template-columns: 1fr; } }
+
+  .standard { display: grid; gap: 16px; max-width: calc(820px + 2 * var(--page-margin)); text-align: center; justify-items: center; }
+
+  .timeline { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; border-top: 2px solid var(--primary-green); }
+  .timeline li { display: grid; justify-items: center; gap: 0; text-align: center; position: relative; }
+  .timeline__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e2e2df; }
+  .timeline li::after { content: ""; order: 1; height: 56px; border-left: 2px dashed var(--primary-green); margin-top: 6px; }
+  .timeline__t { order: 2; margin-top: 12px; font-size: .9375rem; }
+  @media (max-width: 599px) {
+    .timeline { grid-template-columns: 1fr; gap: 24px; }
+    .timeline::before { left: 18px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--primary-green); }
+    .timeline li { grid-template-columns: 36px 1fr; justify-items: start; align-items: center; gap: 16px; text-align: left; }
+    .timeline li::after { display: none; }
+    .timeline__t { margin: 0; }
+  }
+
+  .journal { display: grid; grid-template-columns: 1fr 383px 383px; gap: 36px; align-items: center; }
+  .journal__intro { display: grid; gap: 13px; max-width: 355px; }
+  .jcard { background: var(--card); padding: 32px 26px 20px; display: grid; gap: 14px; min-height: 309px; align-content: start; }
+  .jcard .text-link { margin-top: auto; }
+  @media (max-width: 1099px) { .journal { grid-template-columns: 1fr 1fr; } .journal__intro { grid-column: 1 / -1; } }
+  @media (max-width: 599px) { .journal { grid-template-columns: 1fr; } .jcard { min-height: 0; } }
+
+  .trust { position: relative; background: var(--paper); overflow: hidden; }
+  .trust::before { content: ""; position: absolute; inset: 0; background: url(/brand/graphic-aide-pattern-brown.svg) center / 900px auto repeat; opacity: .12; pointer-events: none; }
+  .trust > .container { position: relative; }
+  .trust__title { text-align: center; }
+  .trust__row { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tcard { margin: 0; background: var(--white); padding: 20px; display: grid; gap: 11px; align-content: start; }
+  .tcard figcaption { font-size: .875rem; color: #404040; }
+  .tcard blockquote { margin: 0; display: grid; gap: 6px; }
+  .tcard__h { font-size: 1.5rem; font-weight: 500; color: #222; }
+  @media (max-width: 899px) { .trust__row { grid-template-columns: 1fr; } }
+
+  .intro--closing h2 { max-width: none; }
+</style>

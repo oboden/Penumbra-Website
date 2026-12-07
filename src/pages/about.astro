@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+const values = [
+  ["Trust", "Your property and investment are in responsible hands. We communicate clearly and take responsibility."],
+  ["Quality", "Materials, workmanship and finishing are never an optional upgrade."],
+  ["Integrity", "We are truthful about costs, timelines and challenges, and we address problems directly."],
+  ["Relationships", "With clients, artisans, suppliers and collaborators, before, during and after handover."],
+];
+---
+<Base title="About" description="Penumbra is a design and project execution company based in Nigeria.">
+  <PageHeader label="About Penumbra" title="Between the idea and the finished room." intro="Penumbra is a design and project execution company based in Nigeria. We design, source, coordinate and complete residential, hospitality and commercial spaces, taking responsibility from the first brief to the final inspection." />
+
+  <section class="container name">
+    <div class="name__img ph" data-label="Studio or detail photograph"></div>
+    <div class="name__card reveal">
+      <h2 class="display-s">The name</h2>
+      <p>A penumbra is the soft edge between light and shadow. In a project, that in-between is everything after the design and before the handover: the sourcing, the contractors, the decisions, the details. It is where most projects go wrong, and it is where Penumbra works.</p>
+    </div>
+  </section>
+
+  <section class="section container belief">
+    <p class="belief__word" aria-hidden="true">Design</p>
+    <p class="body-l">Good spaces come from understanding the people who will use them, making sound decisions, choosing the right materials and managing the work properly.</p>
+  </section>
+
+  <section class="section values">
+    <div class="container">
+      <h2 class="sec-title">What we stand for</h2>
+      <div class="values__grid">
+        {values.map(([t, d]) => <article class="reveal"><h3 class="heading">{t}</h3><p class="muted">{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="display-s">Meet the team</h2>
+    <div class="team">
+      {[1,2,3].map(() => <figure><div class="ph team__img" data-label="Portrait"></div><figcaption><span class="team__n">Name</span><span class="muted">Role</span></figcaption></figure>)}
+    </div>
+    <p class="muted collab">We work with a trusted network of artisans, suppliers and architects.</p>
+  </section>
+</Base>
+<style>
+  .name { display: grid; grid-template-columns: 7fr 5fr; align-items: center; padding-bottom: var(--space-section); }
+  .name__img { aspect-ratio: 16 / 10; }
+  .name__card { background: var(--white); padding: clamp(24px, 3vw, 48px); margin-left: -15%; box-shadow: var(--shadow-float); display: grid; gap: 16px; line-height: 1.7; }
+  .belief { display: grid; grid-template-columns: 6fr 5fr; gap: 32px; align-items: center; padding-top: 0; }
+  .belief__word { font-size: clamp(4rem, 2rem + 9vw, 11rem); font-weight: 500; line-height: 1; color: var(--secondary-cream); -webkit-text-stroke: 1px var(--primary-beige); }
+  .values { background: var(--mist); }
+  .values__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+  .values__grid article { background: var(--white); padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .team figure { margin: 0; background: var(--secondary-cream); padding: 22px 22px 26px; display: grid; gap: 16px; }
+  .team figcaption { display: grid; gap: 2px; }
+  .team__n { font-size: 1.25rem; font-weight: 500; }
+  .team__img { aspect-ratio: 247 / 279; }
+  .collab { margin-top: var(--space-l); }
+  @media (max-width: 899px) { .values__grid { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .name, .belief { grid-template-columns: 1fr; } .name__card { margin: -40px 16px 0; } }
+  @media (max-width: 559px) { .values__grid, .team { grid-template-columns: 1fr; } }
+</style>

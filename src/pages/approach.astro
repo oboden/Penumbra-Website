@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+const steps = [
+  ["Listen & brief", "We learn how you live or operate, your taste, budget and timeline, and agree the scope."],
+  ["Design & plan", "Concepts, layouts, materials and a costed plan for your approval. Once you sign off, it becomes the reference for every decision that follows."],
+  ["Source & build", "We coordinate suppliers, artisans and contractors, and send you regular site updates."],
+  ["Finish & hand over", "Installation, styling, quality checks and snagging. Anything that doesn’t meet the agreed standard is corrected before handover."],
+  ["Stay in touch", "Aftercare check-ins once you have settled in."],
+];
+---
+<Base title="Our Approach" description="Five steps from the first conversation to the visit after handover.">
+  <PageHeader label="Our Approach" title="From the first conversation" italic="to the visit after handover." />
+  <section class="container">
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li class="reveal"><span class="steps__n">0{i + 1}</span><h2 class="display-s">{t}</h2><p class="body-l muted">{d}</p></li>
+      ))}
+    </ol>
+  </section>
+  <section class="section standard">
+    <div class="container stew">
+      <p class="label" style="color:var(--brass)">Stewardship</p>
+      <h2 class="display-m reveal">We take responsibility for the details, decisions and execution that bring each space to life.</h2>
+      <p class="body-l reveal muted">Trust in the process and excellence in the design.</p>
+    </div>
+  </section>
+  <section class="section container abroad">
+    <div><p class="label">Working with clients abroad</p><h2 class="display-m">You don’t need to be on site.</h2></div>
+    <p class="body-l muted">Each project has a named lead, regular photo and video updates, milestone-based payments and clear approvals.</p>
+  </section>
+  <section class="section faq" aria-labelledby="faq-h">
+    <div class="container">
+      <p class="label">Questions</p><h2 id="faq-h" class="display-m">Frequently asked</h2>
+      <div class="faq__list">
+        {["How do your fees work?","What size of project do you take on?","Can you work with me if I live abroad?","How long does a typical project take?"].map((q) => (
+          <details><summary class="heading">{q}</summary><p class="muted">Answer to be provided by Penumbra.</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .steps li { display: grid; grid-template-columns: 80px 5fr 6fr; gap: var(--gutter); padding-block: 40px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .steps__n { font-family: var(--font-label); color: var(--brass); font-size: 1.25rem; }
+  .standard { background: var(--mist); margin-top: var(--space-section); text-align: center; }
+  .stew { margin-inline: auto; justify-items: center; }
+  .stew { display: grid; gap: var(--space-m); max-width: calc(980px + 2*var(--page-margin)); }
+  .abroad { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: end; }
+  .abroad h2 { margin-top: 12px; }
+  .faq { background: var(--bg-panel); }
+  .faq h2 { margin: 12px 0 var(--space-l); }
+  .faq details { border-top: 1px solid var(--rule); padding-block: 24px; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  .faq summary::after { content: "+"; font-family: var(--font-body); font-weight: 300; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin-top: 12px; max-width: 60ch; }
+  @media (max-width: 767px) { .steps li, .abroad { grid-template-columns: 1fr; } }
+</style>

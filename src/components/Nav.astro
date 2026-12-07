@@ -1,0 +1,88 @@
+---
+import Logo from "./Logo.astro";
+import { mainNav, whatsappHref, site } from "../data/site";
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a href="/" class="nav__logo" aria-label="Penumbra home"><Logo /></a>
+    <nav aria-label="Main" class="nav__links">
+      {mainNav.map((l) => (
+        <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <a href="/start-a-project/" class="btn nav__cta" data-track="start_project_click">Start a Project</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-open>
+      <span class="nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Side bar menu (Figma "Side bar menu" mobile frame) -->
+<div class="menu-scrim" hidden data-menu-scrim></div>
+<aside id="site-menu" class="menu" hidden data-menu aria-label="Menu">
+  <div class="menu__top">
+    <a href="/" aria-label="Penumbra home"><Logo /></a>
+    <button class="menu__close" type="button" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu" class="menu__links">
+    {mainNav.map((l) => (
+      <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <div class="menu__foot">
+    <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+    <a href={whatsappHref} class="text-link" data-track="whatsapp_click" rel="noopener" target="_blank">Chat on WhatsApp <span class="arrow">→</span></a>
+    <a href={`mailto:${site.email}`} class="text-link">{site.email}</a>
+  </div>
+</aside>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav-height); background: var(--white); transition: box-shadow .3s var(--ease); }
+  .nav.is-scrolled { box-shadow: 0 1px 0 var(--primary-beige); }
+  .nav__inner { height: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-margin); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav__logo { text-decoration: none; flex: none; }
+  .nav__links { display: flex; gap: clamp(16px, 2.6vw, 44px); }
+  .nav__links a { text-decoration: none; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; padding: 10px 0; border-bottom: 1px solid transparent; }
+  .nav__links a:hover, .nav__links a[aria-current] { border-bottom-color: var(--secondary-brown); }
+  .nav__cta { flex: none; min-width: 130px; }
+  .nav__menu { display: none; background: none; border: 0; color: inherit; cursor: pointer; width: 44px; height: 44px; place-items: center; }
+  .nav__burger { display: grid; gap: 5px; width: 22px; }
+  .nav__burger span { height: 1.5px; background: currentColor; }
+  @media (max-width: 1099px) { .nav__links { display: none; } .nav__menu { display: grid; } .nav__cta { margin-left: auto; } }
+  @media (max-width: 599px) { .nav__cta { display: none; } }
+
+  .menu-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(3,13,11,.35); }
+  .menu { position: fixed; inset: 0 0 0 auto; width: min(360px, 88vw); z-index: 60; background: var(--white); display: flex; flex-direction: column; overflow-y: auto; box-shadow: var(--shadow-float); }
+  .menu[hidden], .menu-scrim[hidden] { display: none; }
+  .menu__top { height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; padding-inline: 24px; border-bottom: 1px solid var(--secondary-cream); }
+  .menu__close { background: none; border: 0; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: inherit; }
+  .menu__links { display: grid; padding: 16px 24px; }
+  .menu__links a { text-decoration: none; text-transform: uppercase; font-size: .875rem; font-weight: 500; letter-spacing: .04em; padding: 14px 0; border-bottom: 1px solid var(--secondary-cream); }
+  .menu__links a[aria-current] { color: var(--secondary-brown); }
+  .menu__foot { margin-top: auto; display: grid; gap: 8px; justify-items: start; padding: 24px; }
+</style>
+
+<script>
+  const nav = document.querySelector("[data-nav]");
+  const onScroll = () => nav?.classList.toggle("is-scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const scrim = document.querySelector<HTMLElement>("[data-menu-scrim]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+  const setOpen = (open: boolean) => {
+    if (!menu || !scrim) return;
+    menu.hidden = !open; scrim.hidden = !open;
+    openBtn?.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    (open ? closeBtn : openBtn)?.focus();
+  };
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  scrim?.addEventListener("click", () => setOpen(false));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) setOpen(false); });
+</script>
