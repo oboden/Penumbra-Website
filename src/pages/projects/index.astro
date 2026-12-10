@@ -7,42 +7,8 @@ const spans = [7, 5, 5, 7, 12];
 <Base title="Projects" description="Homes, hotels and workplaces Penumbra has taken from brief to completion.">
   <!-- Opening: oversized headline (Pietra-style), the doc line and a small doodle beneath; work starts within the first screen -->
   <section class="pintro container">
-    <h1 class="pintro__title">Our work.</h1>
-    <div class="pintro__foot">
-      <svg class="pintro__art" viewBox="0 0 240 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <defs>
-        <filter id="sketch-proj" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" />
-          <feDisplacementMap in="SourceGraphic" scale="2.8" />
-        </filter>
-      </defs>
-      <g filter="url(#sketch-proj)" stroke-width="1.2">
-        <path d="M14 132h212"/>
-        <path d="M26 132c30-2 60 2 92-1"/>
-        <path d="M150 34h44v34h-44z"/><path d="M156 40h32v22h-32z"/><path d="M160 58l8-9 6 6 5-4 7 7"/>
-        <path d="M40 104V84a10 10 0 0 1 10-10h46a10 10 0 0 1 10 10v20"/>
-        <path d="M32 104a8 8 0 0 1 16 0v6h50v-6a8 8 0 0 1 16 0v18H32z"/>
-        <path d="M40 122v10M106 122v10"/>
-        <path d="M58 92c6-4 14-4 20 0" stroke-dasharray="2 4"/>
-        <path d="M138 132V108h28v24"/><path d="M138 116h28"/>
-        <path d="M152 108V74"/><path d="M140 74h24l-5-16h-14z"/>
-        <path d="M196 132l-4-22h20l-4 22z"/><path d="M202 110c-6-14-14-18-18-30M202 110c2-14 0-26 6-38M202 110c6-12 14-16 18-28"/>
-      </g>
-      <g filter="url(#sketch-proj)" stroke-width=".6" opacity=".4" transform="translate(1.2 -.9) rotate(.6 120 75)">
-        <path d="M14 132h212"/>
-        <path d="M26 132c30-2 60 2 92-1"/>
-        <path d="M150 34h44v34h-44z"/><path d="M156 40h32v22h-32z"/><path d="M160 58l8-9 6 6 5-4 7 7"/>
-        <path d="M40 104V84a10 10 0 0 1 10-10h46a10 10 0 0 1 10 10v20"/>
-        <path d="M32 104a8 8 0 0 1 16 0v6h50v-6a8 8 0 0 1 16 0v18H32z"/>
-        <path d="M40 122v10M106 122v10"/>
-        <path d="M58 92c6-4 14-4 20 0" stroke-dasharray="2 4"/>
-        <path d="M138 132V108h28v24"/><path d="M138 116h28"/>
-        <path d="M152 108V74"/><path d="M140 74h24l-5-16h-14z"/>
-        <path d="M196 132l-4-22h20l-4 22z"/><path d="M202 110c-6-14-14-18-18-30M202 110c2-14 0-26 6-38M202 110c6-12 14-16 18-28"/>
-      </g>
-    </svg>
-      <p class="pintro__line">Each project starts with a brief and ends with a space ready to use.</p>
-    </div>
+    <p class="label">Our work</p>
+    <h1 class="pintro__title">Each project starts with a brief and ends with a space ready to use.</h1>
   </section>
   <!-- Projects: asymmetric two-up grid (Daniel Blue, per the content doc), flat grey tiles, caption under each -->
   <section class="section-l pwork" id="work">
@@ -68,12 +34,10 @@ const spans = [7, 5, 5, 7, 12];
   </section>
 </Base>
 <style>
-  .pintro { padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(40px, 4vw, 72px); }
-  .pintro__title { font-size: clamp(4.5rem, 1rem + 13vw, 14rem); line-height: .9; font-weight: 400; letter-spacing: -.045em; padding-left: 12%; }
-  .pintro__foot { display: flex; justify-content: flex-end; align-items: flex-end; gap: clamp(20px, 3vw, 48px); margin-top: clamp(24px, 3vw, 48px); }
-  .pintro__art { width: clamp(110px, 10vw, 160px); height: auto; color: var(--secondary-brown); flex: none; }
-  .pintro__line { font-size: .9375rem; color: var(--text-muted); max-width: 28ch; }
-  @media (max-width: 699px) { .pintro__title { padding-left: 0; } .pintro__foot { justify-content: flex-start; } }
+  .pintro { padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); display: grid; gap: clamp(20px, 2vw, 32px); }
+  /* The content doc line, set as an oversized headline; first line indented, Pietra-style */
+  .pintro__title { font-size: clamp(2.5rem, .8rem + 6vw, 8.25rem); line-height: .98; font-weight: 400; letter-spacing: -.035em; text-indent: 16%; max-width: 21ch; }
+  @media (max-width: 699px) { .pintro__title { text-indent: 0; } }
   #work { scroll-margin-top: calc(var(--nav-height) + 24px); }
   .pwork { padding-top: 0; }
   .pwork__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule); }
