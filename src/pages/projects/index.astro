@@ -95,7 +95,8 @@ const spans = [7, 5, 5, 7, 12];
   .card__cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
   .card__name { font-size: 1.125rem; font-weight: 500; }
   .card__meta { font-size: .875rem; color: var(--grey-text); }
-  .grid.is-filtered .card { grid-column: span 6; } .grid.is-filtered .card .card__img { aspect-ratio: 4 / 3; }
+  .grid.is-filtered .card { grid-column: span 6; } .grid.is-filtered .card .card__img { aspect-ratio: 4 / 3; height: auto; width: 100%; }
+  .card { min-width: 0; }
   @media (max-width: 699px) {
     .grid { grid-template-columns: 1fr; } .card { grid-column: auto; min-width: 0; }
     .card .card__img { aspect-ratio: 4 / 3 !important; height: auto !important; width: 100%; }
