@@ -96,7 +96,16 @@ const spans = [7, 5, 5, 7, 12];
   .card__name { font-size: 1.125rem; font-weight: 500; }
   .card__meta { font-size: .875rem; color: var(--grey-text); }
   .grid.is-filtered .card { grid-column: span 6; } .grid.is-filtered .card .card__img { aspect-ratio: 4 / 3; }
-  @media (max-width: 699px) { .grid { grid-template-columns: 1fr; } .card { grid-column: auto; } .card .card__img { aspect-ratio: 4 / 3 !important; } }
+  @media (max-width: 699px) {
+    .grid { grid-template-columns: 1fr; } .card { grid-column: auto; min-width: 0; }
+    .card .card__img { aspect-ratio: 4 / 3 !important; height: auto !important; width: 100%; }
+    /* Filters: one row that scrolls sideways, edge to edge */
+    .pwork__bar { flex-wrap: nowrap; margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); }
+    .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 24px; flex: 1; min-width: 0; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { white-space: nowrap; flex: none; margin-bottom: 0; }
+    .pwork__count { display: none; }
+  }
 </style>
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
