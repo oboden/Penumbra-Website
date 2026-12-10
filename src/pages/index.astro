@@ -304,6 +304,14 @@ const slides = [
   .tcard figcaption { font-size: .875rem; color: var(--grey-text); }
   .tcard blockquote { margin: 0; display: grid; gap: 6px; }
   .tcard__h { font-size: 1.5rem; font-weight: 500; color: var(--text); }
+  /* Phones: smaller quote text and narrower cards */
+  @media (max-width: 599px) {
+    .marquee__set > li { width: 260px; }
+    .tcard { padding: 20px; gap: 8px; }
+    .tcard__h { font-size: 1.125rem; }
+    .tcard blockquote p:not(.tcard__h) { font-size: .875rem; line-height: 1.5; }
+    .tcard figcaption { font-size: .75rem; }
+  }
 
 
   /* Selected work */
