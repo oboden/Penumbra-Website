@@ -1,43 +1,102 @@
 ---
 import Base from "../../layouts/Base.astro";
-import PageHeader from "../../components/PageHeader.astro";
 import { projects } from "../../data/projects";
 const filters = [["all","All"],["residential","Residential"],["hospitality","Hospitality"],["commercial","Commercial"],["in-progress","In progress"]];
-const spans = [7, 5, 5, 7, 6, 6];
+const spans = [7, 5, 5, 7, 12];
 ---
 <Base title="Projects" description="Homes, hotels and workplaces Penumbra has taken from brief to completion.">
-  <PageHeader label="Our projects" title="Our work." intro="Each project starts with a brief and ends with a space ready to use." />
-  <section class="container">
-    <div class="filters" role="group" aria-label="Filter projects">
-      {filters.map(([v, l], i) => <button type="button" class="filter" data-filter={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
-    </div>
-    <ul class="grid">
-      {projects.map((p) => (
-        <li class="card reveal" data-type={p.type.toLowerCase()} data-status="completed">
-          <a href={`/projects/${p.slug}/`} class="card__tile ph" data-label={`Photo: ${p.name}`}>
-            <span class="card__name">{p.name}</span>
-          </a>
-          <p class="card__meta">{p.type} · {p.city} · {p.year}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="empty muted" hidden>No projects in this category yet.</p>
+  <!-- Opening: fills the first screen, hand-drawn room doodle, centred text (headline and line from the content doc) -->
+  <section class="pintro">
+    <svg class="pintro__art" viewBox="0 0 240 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <filter id="sketch-proj" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" />
+          <feDisplacementMap in="SourceGraphic" scale="2.8" />
+        </filter>
+      </defs>
+      <g filter="url(#sketch-proj)" stroke-width="1.2">
+        <path d="M14 132h212"/>
+        <path d="M26 132c30-2 60 2 92-1"/>
+        <path d="M150 34h44v34h-44z"/><path d="M156 40h32v22h-32z"/><path d="M160 58l8-9 6 6 5-4 7 7"/>
+        <path d="M40 104V84a10 10 0 0 1 10-10h46a10 10 0 0 1 10 10v20"/>
+        <path d="M32 104a8 8 0 0 1 16 0v6h50v-6a8 8 0 0 1 16 0v18H32z"/>
+        <path d="M40 122v10M106 122v10"/>
+        <path d="M58 92c6-4 14-4 20 0" stroke-dasharray="2 4"/>
+        <path d="M138 132V108h28v24"/><path d="M138 116h28"/>
+        <path d="M152 108V74"/><path d="M140 74h24l-5-16h-14z"/>
+        <path d="M196 132l-4-22h20l-4 22z"/><path d="M202 110c-6-14-14-18-18-30M202 110c2-14 0-26 6-38M202 110c6-12 14-16 18-28"/>
+      </g>
+      <g filter="url(#sketch-proj)" stroke-width=".6" opacity=".4" transform="translate(1.2 -.9) rotate(.6 120 75)">
+        <path d="M14 132h212"/>
+        <path d="M26 132c30-2 60 2 92-1"/>
+        <path d="M150 34h44v34h-44z"/><path d="M156 40h32v22h-32z"/><path d="M160 58l8-9 6 6 5-4 7 7"/>
+        <path d="M40 104V84a10 10 0 0 1 10-10h46a10 10 0 0 1 10 10v20"/>
+        <path d="M32 104a8 8 0 0 1 16 0v6h50v-6a8 8 0 0 1 16 0v18H32z"/>
+        <path d="M40 122v10M106 122v10"/>
+        <path d="M58 92c6-4 14-4 20 0" stroke-dasharray="2 4"/>
+        <path d="M138 132V108h28v24"/><path d="M138 116h28"/>
+        <path d="M152 108V74"/><path d="M140 74h24l-5-16h-14z"/>
+        <path d="M196 132l-4-22h20l-4 22z"/><path d="M202 110c-6-14-14-18-18-30M202 110c2-14 0-26 6-38M202 110c6-12 14-16 18-28"/>
+      </g>
+    </svg>
+    <p class="label">Our projects</p>
+    <h1 class="pintro__title">Our work.</h1>
+    <p class="pintro__line">Each project starts with a brief and ends with a space ready to use.</p>
+    <a href="#work" class="pintro__down" aria-label="Skip to the projects">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </section>
-  <div class="section"></div>
+  <!-- Projects: asymmetric two-up grid (Daniel Blue, per the content doc), flat grey tiles, caption under each -->
+  <section class="section-l pwork" id="work">
+    <div class="container">
+      <div class="pwork__bar">
+        <div class="filters" role="group" aria-label="Filter projects">
+          {filters.map(([v, l], i) => <button type="button" class="filter" data-filter={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+        </div>
+        <p class="pwork__count"><span data-count-shown>{projects.length}</span> projects</p>
+      </div>
+      <ul class="grid">
+        {projects.map((p, i) => (
+          <li class="card reveal" data-type={p.type.toLowerCase()} data-status="completed" style={`--span:${spans[i % spans.length]}`}>
+            <a href={`/projects/${p.slug}/`} class="card__link">
+              <div class="card__img ph" data-label={`Photo: ${p.name}`}></div>
+              <div class="card__cap"><span class="card__name">{p.name}</span><span class="card__meta">{p.kind} · {p.city} · {p.year}</span></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="empty muted" hidden>No projects in this category yet.</p>
+    </div>
+  </section>
 </Base>
 <style>
-  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-bottom: var(--space-l); }
-  .filter { background: none; border: 0; padding: 10px 0; font: 500 .75rem var(--font-body); text-transform: uppercase; letter-spacing: .04em; color: var(--grey-text); cursor: pointer; border-bottom: 1px solid transparent; }
-  .filter[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--secondary-brown); }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .card { display: grid; gap: 10px; }
-  .card__tile { aspect-ratio: 411 / 320; display: grid; place-items: center; text-decoration: none; color: #fff; }
-  .card__tile::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); transition: background .4s var(--ease); }
-  .card__tile:hover::before { background: rgba(0,0,0,.35); }
-  .card__name { position: relative; text-transform: uppercase; font-weight: 500; letter-spacing: .02em; }
+  .pintro { min-height: calc(100svh - var(--nav-height)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 48px var(--page-margin) 96px; position: relative; }
+  .pintro__art { width: clamp(220px, 26vw, 360px); height: auto; color: var(--secondary-brown); margin-bottom: clamp(16px, 3vh, 40px); }
+  .pintro__title { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 1; font-weight: 400; letter-spacing: -.02em; }
+  .pintro__line { font-size: .9375rem; color: var(--text-muted); max-width: 34ch; }
+  .pintro__down { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-muted); }
+  .pintro__down:hover { color: var(--text); }
+  #work { scroll-margin-top: calc(var(--nav-height) + 24px); }
+  .pwork { padding-top: 0; }
+  .pwork__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule); }
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .filter { background: none; border: 0; padding: 14px 0; margin-bottom: -1px; font: 500 .6875rem var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--grey-text); opacity: .8; cursor: pointer; border-bottom: 1px solid transparent; transition: opacity .25s var(--ease); }
+  .filter:hover { opacity: 1; }
+  .filter[aria-pressed="true"] { color: var(--text); opacity: 1; border-bottom-color: var(--secondary-brown); }
+  .pwork__count { font-size: .875rem; color: var(--grey-text); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: max(var(--stack-gap), clamp(28px, 3vw, 48px)) clamp(16px, 2vw, 28px); }
+  .card { grid-column: span var(--span, 6); }
+  .card__link { text-decoration: none; display: grid; gap: 14px; }
+  .card__img { aspect-ratio: 4 / 3; transition: opacity .4s var(--ease); }
+  /* Paired tiles share one height so each row lines up */
+  .card[style*="--span:7"] .card__img, .card[style*="--span:5"] .card__img { aspect-ratio: auto; height: clamp(300px, 36vw, 620px); }
+  .card[style*="--span:12"] .card__img { aspect-ratio: 16 / 7; }
+  .card__link:hover .card__img { opacity: .88; }
+  .card__cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+  .card__name { font-size: 1.125rem; font-weight: 500; }
   .card__meta { font-size: .875rem; color: var(--grey-text); }
-  @media (max-width: 899px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 559px) { .grid { grid-template-columns: 1fr; } }
+  .grid.is-filtered .card { grid-column: span 6; } .grid.is-filtered .card .card__img { aspect-ratio: 4 / 3; }
+  @media (max-width: 699px) { .grid { grid-template-columns: 1fr; } .card { grid-column: auto; } .card .card__img { aspect-ratio: 4 / 3 !important; } }
 </style>
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
@@ -48,6 +107,9 @@ const spans = [7, 5, 5, 7, 6, 6];
     cards.forEach((c) => { const ok = f === "all" || c.dataset.type === f || c.dataset.status === f; c.hidden = !ok; if (ok) shown++; });
     btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
     if (empty) empty.hidden = shown > 0;
+    // Filtered lists drop the asymmetric rhythm and sit in an even two-up grid
+    document.querySelector(".grid")?.classList.toggle("is-filtered", f !== "all");
+    const count = document.querySelector("[data-count-shown]"); if (count) count.textContent = String(shown);
   };
   btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter!)));
   const q = new URLSearchParams(location.search).get("type"); if (q) apply(q);
