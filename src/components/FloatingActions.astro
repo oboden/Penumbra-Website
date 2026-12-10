@@ -25,7 +25,8 @@ import { whatsappHref } from "../data/site";
     .float { left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--primary-beige); }
     .float__cta { flex: 1; box-shadow: none; }
     .float__sq { box-shadow: none; border: 1px solid var(--secondary-cream); }
-    :global(body) { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    /* Room for the bar, kept inside the footer so its colour runs to the bottom of the screen */
+    :global(footer.footer) { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
   }
 </style>
 <script>

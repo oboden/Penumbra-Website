@@ -2,9 +2,10 @@
 // Inner-page opening in the home-page direction: photo fills most of the first screen, the nav sits
 // transparent on top (Nav.astro lists the pages that use this), title and intro anchored bottom-left.
 // Until Penumbra's own photography arrives, the banner reuses the placeholder interior.
-const { label, title, intro, img = "/images/hero-living.jpg", imgAlt = "" } = Astro.props;
+// full: fills the whole first screen; center: title and intro centred on the image
+const { label, title, intro, img = "/images/hero-living.jpg", imgAlt = "", full = false, center = false } = Astro.props;
 ---
-<section class="phero on-dark" data-hero>
+<section class:list={["phero on-dark", { "phero--full": full, "phero--center": center }]} data-hero>
   <img src={img} alt={imgAlt} class="phero__img" width="1440" height="759" fetchpriority="high" />
   <div class="phero__shade" aria-hidden="true"></div>
   <div class="phero__content">
@@ -25,5 +26,11 @@ const { label, title, intro, img = "/images/hero-living.jpg", imgAlt = "" } = As
   .phero__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; max-width: 14ch; color: var(--white); }
   .phero__intro { max-width: 46ch; color: rgba(255,255,255,.9); }
   .phero :global(.btn) { margin-top: 10px; }
-  @media (max-width: 599px) { .phero { height: 72svh; min-height: 460px; } }
+  .phero--full { height: 100svh; max-height: none; }
+  .phero--center { align-items: center; }
+  .phero--center .phero__content { justify-items: center; text-align: center; padding-bottom: 0; padding-top: var(--nav-height); }
+  .phero--center .phero__title { max-width: 16ch; }
+  .phero--center .phero__shade { background: linear-gradient(180deg, rgba(10,20,18,.45) 0, rgba(10,20,18,0) 22%), rgba(10,20,18,.38); }
+  @media (max-width: 599px) { .phero--full { height: 100svh; } }
+  @media (max-width: 599px) { .phero:not(.phero--full) { height: 72svh; min-height: 460px; } }
 </style>
