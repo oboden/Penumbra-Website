@@ -1,0 +1,44 @@
+---
+// The four project stages as equal grey panels, each with a hand-drawn style doodle (Earth stroke,
+// wobbled with an SVG noise filter and doubled with a faint offset line for a pencil feel).
+// Used on Home and Services. Illustrations are simple inline SVGs drawn for the site.
+const { steps } = Astro.props as { steps: { t: string; text: string }[] };
+const art = [
+  // Listen & brief: two speech bubbles
+  `<path d="M14 20h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H32l-10 9v-9h-8a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/><path d="M68 38h12a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-9-8H52a6 6 0 0 1-6-6v-4"/><path d="M20 32h28M20 40h18"/>`,
+  // Design & plan: floor plan with a door swing and a set square
+  `<path d="M10 14h60v52H10z"/><path d="M10 40h26v26M36 52h34M50 14v16"/><path d="M36 52a12 12 0 0 0-12-12" stroke-dasharray="2 3"/><path d="M60 76l26-26v26z"/><path d="M68 76l10-10v10z"/>`,
+  // Source & build: armchair beside a fabric swatch
+  `<path d="M18 44V30a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v14"/><path d="M12 44a6 6 0 0 1 12 0v6h28v-6a6 6 0 0 1 12 0v16H12z"/><path d="M18 60v8M58 60v8"/><path d="M72 22h16v40H72z"/><path d="M72 30h16M72 38h16M72 46h16M72 54h16"/>`,
+  // Finish & hand over: a key on a ring
+  `<circle cx="30" cy="40" r="14"/><circle cx="30" cy="40" r="5"/><path d="M44 40h40M72 40v10M80 40v7"/><circle cx="30" cy="40" r="22" stroke-dasharray="2 4"/>`,
+];
+---
+<ol class="psteps">
+  {steps.map((st, i) => (
+    <li class="reveal">
+      <span class="psteps__n">{String(i + 1).padStart(2, "0")}</span>
+      <svg class="psteps__art" viewBox="0 0 96 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <filter id={`sketch-${i}`} x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed={i * 7 + 3} />
+            <feDisplacementMap in="SourceGraphic" scale="2.6" />
+          </filter>
+        </defs>
+        <g filter={`url(#sketch-${i})`} stroke-width="1.3" set:html={art[i % art.length]} />
+        <g filter={`url(#sketch-${i})`} stroke-width=".7" opacity=".45" transform="translate(1.1 -.8) rotate(.8 48 42)" set:html={art[i % art.length]} />
+      </svg>
+      <h3 class="psteps__t">{st.t}</h3>
+      <p>{st.text}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .psteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.5vw, 20px); }
+  .psteps li { background: #EEEEEC; padding: clamp(20px, 2vw, 32px); min-height: clamp(280px, 24vw, 360px); display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px; }
+  .psteps__n { font-size: .875rem; color: var(--grey-text); font-variant-numeric: tabular-nums; }
+  .psteps__art { width: clamp(116px, 10vw, 156px); height: auto; color: var(--secondary-brown); align-self: center; justify-self: center; margin-block: 12px 20px; }
+  .psteps__t { font-size: 1.125rem; font-weight: 500; }
+  .psteps p { font-size: .9375rem; color: var(--text-muted); }
+  @media (max-width: 499px) { .psteps { grid-template-columns: 1fr; } .psteps li { min-height: 0; } .psteps__art { justify-self: start; } }
+</style>

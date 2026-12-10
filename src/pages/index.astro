@@ -1,6 +1,7 @@
 ---
 // Home: layout follows the Figma "Landing page-desktop" frame; copy from the Content & Direction doc.
 import Base from "../layouts/Base.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
 import { getFeaturedProjects } from "../lib/content";
 import { stats } from "../data/site";
 const featured = (await getFeaturedProjects()).slice(0, 4);
@@ -133,15 +134,7 @@ const slides = [
         <p class="muted">That is the Penumbra Standard. A dining table arrived with a finish that didn’t match the approved sample, so we sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
         <a href="/approach/" class="text-link">Our approach <span class="arrow">→</span></a>
       </div>
-      <ol class="how__steps">
-        {steps.map((st, i) => (
-          <li class="reveal">
-            <span class="how__n">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="how__t">{st.t}</h3>
-            <p>{st.text}</p>
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps steps={steps} />
     </div>
   </section>
 

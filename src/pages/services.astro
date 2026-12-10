@@ -3,6 +3,7 @@
 // (name left, line and itemised scope right, image), ways to work, sectors, and the numbered process.
 // Copy from the Content & Direction doc. The brief lists four services; this uses the content doc's three. To confirm with Penumbra.
 import Base from "../layouts/Base.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
 import PageHero from "../components/PageHero.astro";
 const services = [
   { t: "Design & Consultancy", covers: "Interior and exterior design, space planning, concepts, colour, lighting, material and finish selection, furniture selection", line: "Spaces shaped around you, the property and how it will be used." },
@@ -111,15 +112,7 @@ const steps = [
         <p class="muted">After handover we stay in touch, with aftercare check-ins once you have settled in.</p>
         <a href="/approach/" class="text-link">Our approach <span class="arrow">→</span></a>
       </div>
-      <ol class="how__steps">
-        {steps.map((st, i) => (
-          <li class="reveal">
-            <span class="how__n">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="how__t">{st.t}</h3>
-            <p>{st.text}</p>
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps steps={steps} />
     </div>
   </section>
 </Base>
