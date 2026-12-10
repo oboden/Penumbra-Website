@@ -11,7 +11,7 @@ const social = [
   { label: "YouTube", href: site.social.youtube, d: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" },
 ];
 ---
-<footer class="footer">
+<footer class:list={["footer", { "footer--full": showCta }]}>
   <div class="container">
     {showCta && <div class="footer__cta">
       <h2 class="footer__title">Have a space in mind?</h2>
@@ -66,6 +66,10 @@ const social = [
 <style>
   /* Dark Forest footer: closing call to action, then four short columns, then the legal line */
   .footer { background: var(--primary-green); color: var(--white); padding-top: var(--space-section-l); }
+  /* Fills the screen below the nav when you reach the bottom, so no page colour shows above it on tall screens */
+  .footer--full { min-height: calc(100svh - var(--nav-height)); display: flex; flex-direction: column; }
+  .footer--full > .container { flex: 1; display: flex; flex-direction: column; width: 100%; }
+  .footer__cta { flex: 1; align-content: center; }
   .footer a { color: inherit; text-decoration: none; transition: opacity .25s var(--ease); }
   .footer a:not(.btn):hover { opacity: .7; }
   .footer :global(.text-link) { color: var(--white); }
