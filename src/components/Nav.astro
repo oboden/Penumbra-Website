@@ -4,7 +4,7 @@ import { mainNav, whatsappHref, site } from "../data/site";
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 // Over a full-screen hero (home) the nav starts transparent with white text, then turns solid once the hero scrolls away.
-const overlay = path === "/";
+const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? path : path + "/");
 ---
 <header class:list={["nav", { "nav--overlay": overlay }]} data-nav>
   <div class="nav__inner">

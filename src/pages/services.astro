@@ -1,114 +1,163 @@
 ---
-// Services: layout follows the Figma "Ourservices-desktop" frame (banner, two-column intro, accordion + image, process timeline).
+// Services, in the home-page direction: full-bleed photo opening, each service as a ruled row
+// (name left, line and itemised scope right, image), ways to work, sectors, and the numbered process.
 // Copy from the Content & Direction doc. The brief lists four services; this uses the content doc's three. To confirm with Penumbra.
 import Base from "../layouts/Base.astro";
-import PageHeader from "../components/PageHeader.astro";
+import PageHero from "../components/PageHero.astro";
 const services = [
-  { t: "Design & Consultancy", covers: "Interior and exterior design, space planning, concepts, colour, lighting, material and finish selection, furniture selection.", line: "Spaces shaped around you, the property and how it will be used." },
-  { t: "Project Management & Execution", covers: "Planning, contractor and artisan coordination, site supervision, renovation, fit-outs, scheduling and issue resolution.", line: "We run the site so you don’t have to." },
-  { t: "Procurement & Completion", covers: "Furniture and custom pieces, lighting, appliances, sanitary ware, finishes, fabrics, art, bedding, styling, snagging and handover.", line: "Every item sourced, checked and installed until the space is ready to use." },
+  { t: "Design & Consultancy", covers: "Interior and exterior design, space planning, concepts, colour, lighting, material and finish selection, furniture selection", line: "Spaces shaped around you, the property and how it will be used." },
+  { t: "Project Management & Execution", covers: "Planning, contractor and artisan coordination, site supervision, renovation, fit-outs, scheduling and issue resolution", line: "We run the site so you don’t have to." },
+  { t: "Procurement & Completion", covers: "Furniture and custom pieces, lighting, appliances, sanitary ware, finishes, fabrics, art, bedding, styling, snagging and handover", line: "Every item sourced, checked and installed until the space is ready to use." },
 ];
-const ways = ["Design Only", "Design + Procurement", "Full Turnkey", "Turnkey for Clients Abroad"];
+const items = (s: string) => s.split(/, | and (?=[a-z]+$)/).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+// DRAFT descriptions: the content doc lists the four packages without copy [confirm]. The abroad line is from the doc's "Working with clients abroad" block.
+const ways = [
+  ["Design Only", "We design the space and hand over drawings, finishes and selections for your own team to build from."],
+  ["Design + Procurement", "We design it, then source, buy and deliver everything in the specification."],
+  ["Full Turnkey", "Design, procurement and the site itself. One team from the first brief to the final handover."],
+  ["Turnkey for Clients Abroad", "You don’t need to be on site. A named lead, regular photo and video updates, milestone-based payments and clear approvals."],
+];
 const sectors = [
   ["Residential", "Private homes, villas, penthouses"],
   ["Hospitality", "Hotels, restaurants, spas"],
   ["Commercial", "Offices, executive and staff accommodation"],
 ];
 const steps = [
-  { t: "Listen & brief", icon: "M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" },
-  { t: "Design & plan", icon: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" },
-  { t: "Source & build", icon: "M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6" },
-  { t: "Finish & hand over", icon: "M5 12l4 4L19 6" },
+  { t: "Listen & brief", text: "We visit the space, hear how you want to live or work in it, and agree scope, budget and timeline." },
+  { t: "Design & plan", text: "Concepts, layouts, materials and lighting, refined with you until every decision is signed off." },
+  { t: "Source & build", text: "We buy, make and coordinate the contractors and artisans on site, with regular updates." },
+  { t: "Finish & hand over", text: "Installation, styling and snagging, then a walkthrough. The space is ready to use." },
 ];
 ---
 <Base title="Services" description="Design, project management and procurement, delivered by one team.">
-  <PageHeader label="Services" title="One team. Every part of the project." intro="Most projects involve a designer, a contractor, several suppliers and dozens of artisans. We bring them together under one team, so the space you approved is the space you receive." />
+  <PageHero label="Services" title="One team. Every part of the project." intro="Most projects involve a designer, a contractor, several suppliers and dozens of artisans. We bring them together under one team, so the space you approved is the space you receive.">
+    <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
+  </PageHero>
 
-  <section class="container svc">
-    <div class="svc__list">
-      <h2 class="svc__h">Our services</h2>
-      {services.map((s, i) => (
-        <details class="acc" open={i === 0}>
-          <summary><span>{s.t}</span><span class="acc__icon" aria-hidden="true"></span></summary>
-          <div class="acc__body">
-            <p class="acc__line">{s.line}</p>
-            <p>{s.covers}</p>
-          </div>
-        </details>
-      ))}
-      <p class="svc__note">Architectural services are delivered with trusted partners where a project needs them.</p>
-      <a href="/start-a-project/" class="btn btn--outline svc__cta" data-track="start_project_click">Start a Project
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.4 6 20 12l-5.6 6M4 12h15.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="svc__img ph" data-label="Photo: a finished living space"></div>
-  </section>
-
-  <section class="section container ways">
-    <div>
-      <h2 class="display-s">Ways to work with us</h2>
-      <p class="muted">Choose how much of the project you’d like us to take on.</p>
-    </div>
-    <ul class="ways__list">{ways.map((w) => <li>{w}</li>)}</ul>
-    <ul class="sectors">{sectors.map(([t, d]) => <li><p class="sectors__t">{t}</p><p class="muted">{d}</p></li>)}</ul>
-  </section>
-
-  <section class="section process">
+  <!-- Services: one ruled row each -->
+  <section class="section-l">
     <div class="container">
-      <h2 class="sec-title">Our process</h2>
-      <ol class="timeline">
-        {steps.map((s) => (
-          <li>
-            <span class="timeline__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="timeline__t">{s.t}</span>
+      <div class="sec-head">
+        <h2 class="display-s">What we do</h2>
+        <p class="sec-note">Architectural services are delivered with trusted partners where a project needs them.</p>
+      </div>
+      <ol class="srows">
+        {services.map((s, i) => (
+          <li class="srow reveal">
+            <div class="srow__head">
+              <span class="srow__n">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="srow__t">{s.t}</h3>
+            </div>
+            <div class="srow__body">
+              <p class="srow__line">{s.line}</p>
+              <ul class="srow__list" aria-label={`What ${s.t} covers`}>
+                {items(s.covers).map((x) => <li>{x}</li>)}
+              </ul>
+            </div>
+            <div class="srow__img ph" data-label={`Photo: ${s.t}`}></div>
           </li>
         ))}
       </ol>
-      <div class="center"><a href="/approach/" class="btn btn--outline">See our approach</a></div>
+    </div>
+  </section>
+
+  <!-- Ways to work -->
+  <section class="section-l ways-sec">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <h2 class="display-s">Ways to work with us.</h2>
+        <div class="sec-head__aside">
+          <p>Choose how much of the project you’d like us to take on.</p>
+          <a href="/start-a-project/" class="text-link" data-track="start_project_click">Start a Project <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <ol class="ways">
+        {ways.map(([t, d], i) => (
+          <li class="reveal">
+            <span class="ways__n">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="ways__t">{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="section-l">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="display-s">Who we work for</h2>
+        <a href="/projects/" class="text-link">See the projects <span class="arrow">→</span></a>
+      </div>
+      <div class="sectors">
+        {sectors.map(([t, d]) => (
+          <div class="sectors__item reveal">
+            <div class="sectors__img ph" data-label={`Photo: ${t}`}></div>
+            <p class="sectors__t">{t}</p>
+            <p class="sectors__d">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process: same numbered panels as the home page -->
+  <section class="section-l">
+    <div class="container how">
+      <div class="how__intro">
+        <p class="label">How a project runs</p>
+        <h2 class="display-s">Four stages, one team the whole way through.</h2>
+        <p class="muted">After handover we stay in touch, with aftercare check-ins once you have settled in.</p>
+        <a href="/approach/" class="text-link">Our approach <span class="arrow">→</span></a>
+      </div>
+      <ol class="how__steps">
+        {steps.map((st, i) => (
+          <li class="reveal">
+            <span class="how__n">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="how__t">{st.t}</h3>
+            <p>{st.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </Base>
 <style>
-  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) clamp(24px, 4vw, 56px); padding-bottom: var(--space-section); align-items: start; max-width: calc(1120px + 2 * var(--page-margin)); }
-  .svc__list { display: grid; align-content: start; }
-  .svc__h { font-size: 1.5rem; font-weight: 500; margin-bottom: 16px; }
-  .acc { border-bottom: 1px solid transparent; }
-  .acc[open] summary { border-bottom-color: var(--primary-green); }
-  .acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 8px; text-transform: uppercase; font-size: .875rem; font-weight: 500; letter-spacing: .02em; border-bottom: 1px solid transparent; min-height: 44px; }
-  .acc summary::-webkit-details-marker { display: none; }
-  .acc__icon { width: 14px; height: 14px; position: relative; flex: none; }
-  .acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid currentColor; }
-  .acc__icon::after { transform: rotate(90deg); transition: transform .3s var(--ease); }
-  .acc[open] .acc__icon::after { transform: rotate(0deg); }
-  .acc__body { padding: 16px 8px 16px 24px; display: grid; gap: 8px; line-height: 1.65; }
-  .acc__line { font-weight: 500; }
-  .svc__note { margin-top: 20px; font-size: .875rem; color: var(--grey-text); }
-  .svc__cta { justify-self: start; margin-top: 24px; }
-  .svc__img { aspect-ratio: 460 / 484; }
+  .sec-note { max-width: 40ch; font-size: .875rem; color: var(--grey-text); }
 
-  .ways { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(24px, 5vw, 80px); border-top: 1px solid var(--primary-beige); }
-  .ways > div { display: grid; gap: 10px; align-content: start; }
-  .ways__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ways__list li { background: var(--secondary-cream); padding: 18px 20px; font-weight: 500; }
-  .sectors { grid-column: 2; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .sectors li { border-top: 1px solid var(--primary-green); padding-top: 12px; display: grid; gap: 4px; font-size: .9375rem; }
-  .sectors__t { font-weight: 500; }
+  .srows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .srow { display: grid; grid-template-columns: 1fr 1.15fr .8fr; gap: 24px clamp(24px, 4vw, 72px); padding-block: clamp(28px, 3vw, 48px); border-top: 1px solid var(--rule); align-items: start; }
+  .srow__head { display: grid; gap: 10px; }
+  .srow__n { font-size: .875rem; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
+  .srow__t { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; max-width: 14ch; }
+  .srow__body { display: grid; gap: 20px; }
+  .srow__line { font-size: var(--fs-body-l); line-height: 1.5; max-width: 34ch; }
+  .srow__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .srow__list li { font-size: .9375rem; color: var(--text-muted); padding-block: 9px; border-top: 1px solid var(--rule); }
+  .srow__img { aspect-ratio: 4 / 5; }
 
-  .process { background: var(--paper); }
-  .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
-  .timeline { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; border-top: 2px solid var(--primary-green); }
-  .timeline li { display: grid; justify-items: center; text-align: center; position: relative; }
-  .timeline__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #e2e2df; }
-  .timeline li::after { content: ""; order: 1; height: 56px; border-left: 2px dashed var(--primary-green); margin-top: 6px; }
-  .timeline__t { order: 2; margin-top: 12px; font-size: .9375rem; }
-  @media (max-width: 767px) { .svc, .ways { grid-template-columns: 1fr; } .sectors { grid-column: 1; grid-template-columns: 1fr; } .svc__img { order: -1; aspect-ratio: 4/3; } }
-  @media (max-width: 599px) {
-    .ways__list { grid-template-columns: 1fr; }
-    .timeline { grid-template-columns: 1fr; gap: 24px; }
-    .timeline::before { left: 18px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--primary-green); }
-    .timeline li { grid-template-columns: 36px 1fr; justify-items: start; align-items: center; gap: 16px; text-align: left; }
-    .timeline li::after { display: none; }
-    .timeline__t { margin: 0; }
+  .ways-sec { background: var(--cream); }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.5vw, 20px); }
+  .ways li { background: var(--white); padding: clamp(20px, 2vw, 32px); min-height: clamp(220px, 18vw, 280px); display: grid; grid-template-rows: 1fr auto auto; gap: 8px; }
+  .ways__n { font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); font-weight: 300; line-height: 1; color: var(--secondary-brown); }
+  .ways__t { font-size: 1.125rem; font-weight: 500; }
+  .ways p { font-size: .9375rem; color: var(--text-muted); }
+
+  .sectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 36px); }
+  .sectors__item { display: grid; gap: 6px; align-content: start; }
+  .sectors__img { aspect-ratio: 4 / 3; margin-bottom: 10px; }
+  .sectors__t { font-size: 1.125rem; font-weight: 500; }
+  .sectors__d { font-size: .9375rem; color: var(--text-muted); }
+
+  @media (max-width: 1099px) { .ways { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 899px) {
+    .srow { grid-template-columns: 1fr 1fr; }
+    .srow__img { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
   }
+  @media (max-width: 699px) {
+    .srow { grid-template-columns: 1fr; }
+    .sectors { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 499px) { .ways { grid-template-columns: 1fr; } .ways li { min-height: 0; grid-template-rows: auto; } .srow__list { grid-template-columns: 1fr; } }
 </style>
