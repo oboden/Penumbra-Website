@@ -18,10 +18,10 @@ const services = [
   { title: "Procurement & Completion", text: "Sourcing, custom furniture, installation, styling and snagging, until the space is ready to use." },
 ];
 const steps = [
-  { t: "Listen & brief", text: "We visit the space, hear how you want to live or work in it, and agree scope, budget and timeline." },
-  { t: "Design & plan", text: "Concepts, layouts, materials and lighting, refined with you until every decision is signed off." },
-  { t: "Source & build", text: "We buy, make and coordinate the contractors and artisans on site, with regular updates." },
-  { t: "Finish & hand over", text: "Installation, styling and snagging, then a walkthrough. The space is ready to use." },
+  { t: "Listen & brief", text: "We learn how you live or operate, your taste, budget and timeline, and agree the scope." },
+  { t: "Design & plan", text: "Concepts, layouts, materials and a costed plan for your approval. Once you sign off, it becomes the reference for every decision that follows." },
+  { t: "Source & build", text: "We coordinate suppliers, artisans and contractors, and send you regular site updates." },
+  { t: "Finish & hand over", text: "Installation, styling, quality checks and snagging. Anything that doesn’t meet the agreed standard is corrected before handover." },
 ];
 // Planned first articles from the content doc [confirm topics]
 const articles = [
@@ -90,7 +90,10 @@ const slides = [
     <div class="container">
       <div class="sec-head">
         <h2 class="display-s">Selected work</h2>
-        <a href="/projects/" class="text-link">All projects <span class="arrow">→</span></a>
+        <div class="sec-head__aside">
+          <p>Homes, hotels and workplaces, taken from brief to completion.</p>
+          <a href="/projects/" class="text-link">View all projects <span class="arrow">→</span></a>
+        </div>
       </div>
       <div class="work">
         {featured.map((p) => (
@@ -110,7 +113,7 @@ const slides = [
         <h2 class="display-s">One team. Every part of the project.</h2>
         <div class="sec-head__aside">
           <p>From the first sketch to the last cushion, the same people see your project through. No hand-offs between a designer, a contractor and a supplier.</p>
-          <a href="/services/" class="text-link">Our services <span class="arrow">→</span></a>
+          <a href="/services/" class="text-link">Explore services <span class="arrow">→</span></a>
         </div>
       </div>
       <div class="svc3">
@@ -131,8 +134,8 @@ const slides = [
       <div class="how__intro">
         <p class="label">How we work</p>
         <h2 class="display-s">Doing the job properly comes before doing it quickly.</h2>
-        <p class="muted">That is the Penumbra Standard. A dining table arrived with a finish that didn’t match the approved sample, so we sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
-        <a href="/approach/" class="text-link">Our approach <span class="arrow">→</span></a>
+        <p class="muted">That is the Penumbra Standard. A dining table arrived with a finish that didn’t match the approved sample. We sent it back and had it remade before handover. <em>(Example story, to be replaced with a real one.)</em></p>
+        <a href="/approach/" class="text-link">See our approach <span class="arrow">→</span></a>
       </div>
       <ProcessSteps steps={steps} />
     </div>
