@@ -5,9 +5,11 @@ const filters = [["all","All"],["residential","Residential"],["hospitality","Hos
 const spans = [7, 5, 5, 7, 12];
 ---
 <Base title="Projects" description="Homes, hotels and workplaces Penumbra has taken from brief to completion.">
-  <!-- Opening: fills the first screen, hand-drawn room doodle, centred text (headline and line from the content doc) -->
-  <section class="pintro">
-    <svg class="pintro__art" viewBox="0 0 240 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Opening: oversized headline (Pietra-style), the doc line and a small doodle beneath; work starts within the first screen -->
+  <section class="pintro container">
+    <h1 class="pintro__title">Our work.</h1>
+    <div class="pintro__foot">
+      <svg class="pintro__art" viewBox="0 0 240 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <defs>
         <filter id="sketch-proj" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" />
@@ -39,12 +41,8 @@ const spans = [7, 5, 5, 7, 12];
         <path d="M196 132l-4-22h20l-4 22z"/><path d="M202 110c-6-14-14-18-18-30M202 110c2-14 0-26 6-38M202 110c6-12 14-16 18-28"/>
       </g>
     </svg>
-    <p class="label">Our projects</p>
-    <h1 class="pintro__title">Our work.</h1>
-    <p class="pintro__line">Each project starts with a brief and ends with a space ready to use.</p>
-    <a href="#work" class="pintro__down" aria-label="Skip to the projects">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+      <p class="pintro__line">Each project starts with a brief and ends with a space ready to use.</p>
+    </div>
   </section>
   <!-- Projects: asymmetric two-up grid (Daniel Blue, per the content doc), flat grey tiles, caption under each -->
   <section class="section-l pwork" id="work">
@@ -70,12 +68,12 @@ const spans = [7, 5, 5, 7, 12];
   </section>
 </Base>
 <style>
-  .pintro { min-height: calc(100svh - var(--nav-height)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 48px var(--page-margin) 96px; position: relative; }
-  .pintro__art { width: clamp(220px, 26vw, 360px); height: auto; color: var(--secondary-brown); margin-bottom: clamp(16px, 3vh, 40px); }
-  .pintro__title { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 1; font-weight: 400; letter-spacing: -.02em; }
-  .pintro__line { font-size: .9375rem; color: var(--text-muted); max-width: 34ch; }
-  .pintro__down { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-muted); }
-  .pintro__down:hover { color: var(--text); }
+  .pintro { padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(40px, 4vw, 72px); }
+  .pintro__title { font-size: clamp(4.5rem, 1rem + 13vw, 14rem); line-height: .9; font-weight: 400; letter-spacing: -.045em; padding-left: 12%; }
+  .pintro__foot { display: flex; justify-content: flex-end; align-items: flex-end; gap: clamp(20px, 3vw, 48px); margin-top: clamp(24px, 3vw, 48px); }
+  .pintro__art { width: clamp(110px, 10vw, 160px); height: auto; color: var(--secondary-brown); flex: none; }
+  .pintro__line { font-size: .9375rem; color: var(--text-muted); max-width: 28ch; }
+  @media (max-width: 699px) { .pintro__title { padding-left: 0; } .pintro__foot { justify-content: flex-start; } }
   #work { scroll-margin-top: calc(var(--nav-height) + 24px); }
   .pwork { padding-top: 0; }
   .pwork__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule); }
@@ -86,6 +84,8 @@ const spans = [7, 5, 5, 7, 12];
   .pwork__count { font-size: .875rem; color: var(--grey-text); }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: max(var(--stack-gap), clamp(28px, 3vw, 48px)) clamp(16px, 2vw, 28px); }
   .card { grid-column: span var(--span, 6); }
+  /* Pietra-style stagger: the right-hand tile of each pair drops lower */
+  .grid:not(.is-filtered) .card:nth-child(2), .grid:not(.is-filtered) .card:nth-child(4) { margin-top: clamp(48px, 9vw, 180px); }
   .card__link { text-decoration: none; display: grid; gap: 14px; }
   .card__img { aspect-ratio: 4 / 3; transition: opacity .4s var(--ease); }
   /* Paired tiles share one height so each row lines up */
@@ -98,7 +98,7 @@ const spans = [7, 5, 5, 7, 12];
   .grid.is-filtered .card { grid-column: span 6; } .grid.is-filtered .card .card__img { aspect-ratio: 4 / 3; height: auto; width: 100%; }
   .card { min-width: 0; }
   @media (max-width: 699px) {
-    .grid { grid-template-columns: 1fr; } .card { grid-column: auto; min-width: 0; }
+    .grid { grid-template-columns: 1fr; } .card { grid-column: auto; min-width: 0; margin-top: 0 !important; }
     .card .card__img { aspect-ratio: 4 / 3 !important; height: auto !important; width: 100%; }
     /* Filters: one row that scrolls sideways, edge to edge */
     .pwork__bar { flex-wrap: nowrap; margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); }
