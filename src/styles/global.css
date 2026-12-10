@@ -112,3 +112,9 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Roomier spacing used on the redesigned pages */
 .section-l { padding-block: var(--space-section-l); }
+/* Phones: a little more air inside section headers */
+@media (max-width: 599px) {
+  .sec-head { margin-bottom: 36px; gap: 20px; }
+  .sec-head__aside { gap: 16px; }
+  .how__intro { gap: 22px; }
+}

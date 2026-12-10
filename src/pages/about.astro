@@ -107,5 +107,8 @@ const team = [1, 2, 3];
     .lede, .belief, .name { grid-template-columns: 1fr; }
     .values { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 599px) { .values, .team { grid-template-columns: 1fr; } .team__img { aspect-ratio: 1 / 1; } }
+  @media (max-width: 599px) {
+    .values, .team { grid-template-columns: 1fr; } .team__img { aspect-ratio: 1 / 1; }
+    .lede, .belief { gap: 28px; } .lede__body { gap: 36px; } .name__text { gap: 22px; }
+  }
 </style>

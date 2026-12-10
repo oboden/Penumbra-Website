@@ -152,5 +152,6 @@ const steps = [
     .srow { grid-template-columns: 1fr; }
     .sectors { grid-template-columns: 1fr; }
   }
+  @media (max-width: 599px) { .srow { gap: 32px; } .srow__body { gap: 24px; } .ways { gap: 16px; } }
   @media (max-width: 499px) { .ways { grid-template-columns: 1fr; } .ways li { min-height: 0; grid-template-rows: auto; } .srow__list { grid-template-columns: 1fr; } }
 </style>

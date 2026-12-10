@@ -34,7 +34,7 @@ const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? pat
   <nav aria-label="Menu" class="menu__links">
     {mainNav.map((l, i) => (
       <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined} style={`--i:${i}`}>
-        <span class="menu__n">{String(i + 1).padStart(2, "0")}</span><span class="menu__l">{l.label}</span>
+        <span class="menu__l">{l.label}</span>
       </a>
     ))}
   </nav>
@@ -98,7 +98,6 @@ const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? pat
   .menu__links a { display: flex; align-items: baseline; gap: 16px; text-decoration: none; color: var(--white); padding: 8px 0;
     opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(.12s + var(--i) * .05s); }
   .menu.is-open .menu__links a { opacity: 1; transform: none; }
-  .menu__n { font-size: .75rem; color: var(--sand); font-variant-numeric: tabular-nums; min-width: 1.6em; }
   .menu__l { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); line-height: 1.1; font-weight: 400; letter-spacing: -.015em; }
   .menu__links a[aria-current] .menu__l { color: var(--sand); }
   .menu__links a:active .menu__l { opacity: .7; }
