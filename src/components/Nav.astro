@@ -4,6 +4,7 @@ import { mainNav, whatsappHref, site } from "../data/site";
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 // Over a full-screen hero (home) the nav starts transparent with white text, then turns solid once the hero scrolls away.
+const socialLabel: Record<string, string> = { instagram: "Instagram", pinterest: "Pinterest", linkedin: "LinkedIn", youtube: "YouTube" };
 const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? path : path + "/");
 ---
 <header class:list={["nav", { "nav--overlay": overlay }]} data-nav>
@@ -21,26 +22,35 @@ const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? pat
   </div>
 </header>
 
-<!-- Side bar menu (Figma "Side bar menu" mobile frame) -->
-<div class="menu-scrim" hidden data-menu-scrim></div>
-<aside id="site-menu" class="menu" hidden data-menu aria-label="Menu">
+<!-- Full-screen menu (phones and tablets): dark Forest panel slides in, large links fade up one after another,
+     contact and socials at the foot. Modelled on Pietra Studio's mobile menu. -->
+<div id="site-menu" class="menu on-dark" hidden data-menu role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top">
-    <a href="/" aria-label="Penumbra home"><Logo /></a>
+    <a href="/" aria-label="Penumbra home"><Logo variant="white" /></a>
     <button class="menu__close" type="button" aria-label="Close menu" data-menu-close>
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
     </button>
   </div>
   <nav aria-label="Menu" class="menu__links">
-    {mainNav.map((l) => (
-      <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+    {mainNav.map((l, i) => (
+      <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined} style={`--i:${i}`}>
+        <span class="menu__n">{String(i + 1).padStart(2, "0")}</span><span class="menu__l">{l.label}</span>
+      </a>
     ))}
   </nav>
   <div class="menu__foot">
     <a href="/start-a-project/" class="btn" data-track="start_project_click">Start a Project</a>
-    <a href={whatsappHref} class="text-link" data-track="whatsapp_click" rel="noopener" target="_blank">Chat on WhatsApp <span class="arrow">→</span></a>
-    <a href={`mailto:${site.email}`} class="text-link">{site.email}</a>
+    <div class="menu__contact">
+      <a href={whatsappHref} data-track="whatsapp_click" rel="noopener" target="_blank">WhatsApp</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div class="menu__social">
+      {Object.entries(site.social).filter(([, h]) => h).map(([k, h]) => (
+        <a href={h as string} rel="noopener" target="_blank">{socialLabel[k] ?? k}</a>
+      ))}
+    </div>
   </div>
-</aside>
+</div>
 
 <style>
   .nav { position: sticky; top: 0; z-index: 50; height: var(--nav-height); background: var(--white); color: var(--primary-green);
@@ -78,15 +88,25 @@ const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? pat
   @media (max-width: 1099px) { .nav__links { display: none; } .nav__menu { display: grid; } .nav__cta { margin-left: auto; } }
   @media (max-width: 599px) { .nav__cta { display: none; } }
 
-  .menu-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(3,13,11,.35); }
-  .menu { position: fixed; inset: 0 0 0 auto; width: min(360px, 88vw); z-index: 60; background: var(--white); display: flex; flex-direction: column; overflow-y: auto; box-shadow: var(--shadow-float); }
-  .menu[hidden], .menu-scrim[hidden] { display: none; }
-  .menu__top { height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; padding-inline: 24px; border-bottom: 1px solid var(--secondary-cream); }
-  .menu__close { background: none; border: 0; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: inherit; }
-  .menu__links { display: grid; padding: 16px 24px; }
-  .menu__links a { text-decoration: none; text-transform: uppercase; font-size: .875rem; font-weight: 500; letter-spacing: .04em; padding: 14px 0; border-bottom: 1px solid var(--secondary-cream); }
-  .menu__links a[aria-current] { color: var(--secondary-brown); }
-  .menu__foot { margin-top: auto; display: grid; gap: 8px; justify-items: start; padding: 24px; }
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--primary-green); color: var(--white); display: flex; flex-direction: column; overflow-y: auto;
+    transform: translateX(100%); transition: transform .55s var(--ease); }
+  .menu.is-open { transform: none; }
+  .menu[hidden] { display: none; }
+  .menu__top { height: var(--nav-height); flex: none; display: flex; align-items: center; justify-content: space-between; padding-inline: var(--page-margin); border-bottom: 1px solid rgba(255,255,255,.14); }
+  .menu__close { background: none; border: 0; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: inherit; margin-right: -10px; }
+  .menu__links { display: grid; padding: clamp(32px, 6vh, 64px) var(--page-margin) 32px; }
+  .menu__links a { display: flex; align-items: baseline; gap: 16px; text-decoration: none; color: var(--white); padding: 8px 0;
+    opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(.12s + var(--i) * .05s); }
+  .menu.is-open .menu__links a { opacity: 1; transform: none; }
+  .menu__n { font-size: .75rem; color: var(--sand); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+  .menu__l { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); line-height: 1.1; font-weight: 400; letter-spacing: -.015em; }
+  .menu__links a[aria-current] .menu__l { color: var(--sand); }
+  .menu__links a:active .menu__l { opacity: .7; }
+  .menu__foot { margin-top: auto; display: grid; gap: 24px; justify-items: start; padding: 28px var(--page-margin) calc(32px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.14); }
+  .menu__contact, .menu__social { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .875rem; }
+  .menu__contact a, .menu__social a { color: rgba(255,255,255,.82); text-decoration: none; padding-block: 6px; }
+  .menu__social a { font-size: .8125rem; color: rgba(255,255,255,.6); }
+  @media (prefers-reduced-motion: reduce) { .menu, .menu__links a { transition: none; } }
 </style>
 
 <script>
@@ -106,18 +126,20 @@ const overlay = ["/", "/about/", "/services/"].includes(path.endsWith("/") ? pat
   addEventListener("resize", onScroll);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const menu = document.querySelector<HTMLElement>("[data-menu]");
-  const scrim = document.querySelector<HTMLElement>("[data-menu-scrim]");
   const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
   const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+  let closeTimer = 0;
   const setOpen = (open: boolean) => {
-    if (!menu || !scrim) return;
-    menu.hidden = !open; scrim.hidden = !open;
+    if (!menu) return;
+    clearTimeout(closeTimer);
+    if (open) { menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("is-open"))); }
+    else { menu.classList.remove("is-open"); closeTimer = window.setTimeout(() => { menu.hidden = true; }, 550); }
     openBtn?.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
     (open ? closeBtn : openBtn)?.focus();
   };
   openBtn?.addEventListener("click", () => setOpen(true));
   closeBtn?.addEventListener("click", () => setOpen(false));
-  scrim?.addEventListener("click", () => setOpen(false));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) setOpen(false); });
 </script>

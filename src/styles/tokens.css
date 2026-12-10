@@ -76,3 +76,18 @@
   --shadow-float: 6px 6px 30px rgba(0, 0, 0, 0.1);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+
+/* Phones: more breathing room, Pietra-style. Wider side margins, taller gaps between sections,
+   and a larger gap between stacked cards (--stack-gap, used by the card grids). */
+:root { --stack-gap: clamp(20px, 2.5vw, 36px); }
+@media (max-width: 599px) {
+  :root {
+    --page-margin: 22px;
+    --space-section: 88px;
+    --space-section-l: 112px;
+    --space-xl: 48px;
+    --space-l: 32px;
+    --stack-gap: 48px;
+  }
+}
+

@@ -90,13 +90,13 @@ const team = [1, 2, 3];
   .name__text { display: grid; gap: 18px; max-width: 460px; }
   .name__text .muted { font-size: var(--fs-body-l); line-height: 1.65; }
 
-  .values { list-style: none; margin: clamp(56px, 6vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px clamp(20px, 2.5vw, 36px); }
+  .values { list-style: none; margin: clamp(56px, 6vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: max(40px, var(--stack-gap)) clamp(20px, 2.5vw, 36px); }
   .values li { border-top: 1px solid var(--rule); padding-top: 20px; display: grid; gap: 10px; align-content: start; }
   .values__n { font-size: .875rem; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
   .values__t { font-size: 1.375rem; font-weight: 500; }
   .values p { font-size: .9375rem; color: var(--text-muted); max-width: 34ch; }
 
-  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 36px); }
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--stack-gap); }
   .team figure { margin: 0; display: grid; gap: 14px; }
   .team__img { aspect-ratio: 4 / 5; }
   .team figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
