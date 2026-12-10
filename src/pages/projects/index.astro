@@ -7,7 +7,6 @@ const spans = [7, 5, 5, 7, 12];
 <Base title="Projects" description="Homes, hotels and workplaces Penumbra has taken from brief to completion.">
   <!-- Opening: oversized headline (Pietra-style), the doc line and a small doodle beneath; work starts within the first screen -->
   <section class="pintro container">
-    <p class="label">Our work</p>
     <h1 class="pintro__title">Each project starts with a brief and ends with a space ready to use.</h1>
   </section>
   <!-- Projects: asymmetric two-up grid (Daniel Blue, per the content doc), flat grey tiles, caption under each -->
@@ -35,9 +34,8 @@ const spans = [7, 5, 5, 7, 12];
 </Base>
 <style>
   .pintro { padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); display: grid; gap: clamp(20px, 2vw, 32px); }
-  /* The content doc line, set as an oversized headline; first line indented, Pietra-style */
-  .pintro__title { font-size: clamp(2.5rem, .8rem + 6vw, 8.25rem); line-height: .98; font-weight: 400; letter-spacing: -.035em; text-indent: 16%; max-width: 21ch; }
-  @media (max-width: 699px) { .pintro__title { text-indent: 0; } }
+  /* H1 size, matching the page heroes on About and Services */
+  .pintro__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; max-width: 20ch; }
   #work { scroll-margin-top: calc(var(--nav-height) + 24px); }
   .pwork { padding-top: 0; }
   .pwork__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule); }
