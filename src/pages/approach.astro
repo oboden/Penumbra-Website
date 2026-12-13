@@ -1,60 +1,124 @@
 ---
+// Our Approach, in the current direction: H1 opening with a doodle (as on Projects), the five steps as ruled
+// rows with an illustration each (21 Oaks "How it works"), a dark Forest statement band, clients abroad
+// beside an image, and a clean FAQ. Copy from the Content & Direction doc.
 import Base from "../layouts/Base.astro";
-import PageHeader from "../components/PageHeader.astro";
+import Doodle from "../components/Doodle.astro";
 const steps = [
-  ["Listen & brief", "We learn how you live or operate, your taste, budget and timeline, and agree the scope."],
-  ["Design & plan", "Concepts, layouts, materials and a costed plan for your approval. Once you sign off, it becomes the reference for every decision that follows."],
-  ["Source & build", "We coordinate suppliers, artisans and contractors, and send you regular site updates."],
-  ["Finish & hand over", "Installation, styling, quality checks and snagging. Anything that doesn’t meet the agreed standard is corrected before handover."],
-  ["Stay in touch", "Aftercare check-ins once you have settled in."],
-];
+  ["Listen & brief", "We learn how you live or operate, your taste, budget and timeline, and agree the scope.", "talk"],
+  ["Design & plan", "Concepts, layouts, materials and a costed plan for your approval. Once you sign off, it becomes the reference for every decision that follows.", "plan"],
+  ["Source & build", "We coordinate suppliers, artisans and contractors, and send you regular site updates.", "chair"],
+  ["Finish & hand over", "Installation, styling, quality checks and snagging. Anything that doesn’t meet the agreed standard is corrected before handover.", "key"],
+  ["Stay in touch", "Aftercare check-ins once you have settled in.", "calendar"],
+] as const;
+// PLACEHOLDER answers: to be provided by Penumbra (content doc lists the questions only)
+const faqs = ["How do your fees work?", "What size of project do you take on?", "Can you work with me if I live abroad?", "How long does a typical project take?"];
 ---
 <Base title="Our Approach" description="Five steps from the first conversation to the visit after handover.">
-  <PageHeader label="Our Approach" title="From the first conversation" italic="to the visit after handover." />
+  <section class="container aintro">
+    <h1 class="aintro__title">From the first conversation to the visit after handover.</h1>
+    <Doodle name="talk" class="aintro__art" />
+  </section>
+
+  <!-- Steps: number, title, text and a doodle on one ruled row each -->
   <section class="container">
     <ol class="steps">
-      {steps.map(([t, d], i) => (
-        <li class="reveal"><span class="steps__n">0{i + 1}</span><h2 class="display-s">{t}</h2><p class="body-l muted">{d}</p></li>
+      {steps.map(([t, d, art], i) => (
+        <li class="step reveal">
+          <span class="step__n">{String(i + 1).padStart(2, "0")}</span>
+          <h2 class="step__t">{t}</h2>
+          <p class="step__d">{d}</p>
+          <div class="step__art"><Doodle name={art} /></div>
+        </li>
       ))}
     </ol>
   </section>
-  <section class="section standard">
-    <div class="container stew">
-      <p class="label" style="color:var(--brass)">Stewardship</p>
-      <h2 class="display-m reveal">We take responsibility for the details, decisions and execution that bring each space to life.</h2>
-      <p class="body-l reveal muted">Trust in the process and excellence in the design.</p>
+
+  <!-- Statement band -->
+  <section class="section-l stew on-dark">
+    <div class="container stew__inner">
+      <p class="label">Stewardship</p>
+      <p class="stew__text reveal">We take responsibility for the details, decisions and execution that bring each space to life.</p>
+      <p class="stew__sub">Trust in the process and excellence in the design.</p>
     </div>
   </section>
-  <section class="section container abroad">
-    <div><p class="label">Working with clients abroad</p><h2 class="display-m">You don’t need to be on site.</h2></div>
-    <p class="body-l muted">Each project has a named lead, regular photo and video updates, milestone-based payments and clear approvals.</p>
+
+  <!-- Working with clients abroad -->
+  <section class="section-l">
+    <div class="container abroad">
+      <div class="abroad__img ph reveal" data-label="Photo: a site update or video call"></div>
+      <div class="abroad__text">
+        <p class="label">Working with clients abroad</p>
+        <h2 class="display-s">You don’t need to be on site.</h2>
+        <p class="muted">Each project has a named lead, regular photo and video updates, milestone-based payments and clear approvals.</p>
+        <a href="/start-a-project/" class="text-link" data-track="start_project_click">Start a Project <span class="arrow">→</span></a>
+      </div>
+    </div>
   </section>
-  <section class="section faq" aria-labelledby="faq-h">
-    <div class="container">
-      <p class="label">Questions</p><h2 id="faq-h" class="display-m">Frequently asked</h2>
+
+  <!-- FAQ: heading left, questions right -->
+  <section class="section-l faq-sec" aria-labelledby="faq-h">
+    <div class="container faq">
+      <h2 id="faq-h" class="display-s">Questions</h2>
       <div class="faq__list">
-        {["How do your fees work?","What size of project do you take on?","Can you work with me if I live abroad?","How long does a typical project take?"].map((q) => (
-          <details><summary class="heading">{q}</summary><p class="muted">Answer to be provided by Penumbra.</p></details>
+        {faqs.map((q) => (
+          <details>
+            <summary><span>{q}</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <p class="muted">Answer to be provided by Penumbra.</p>
+          </details>
         ))}
       </div>
     </div>
   </section>
 </Base>
 <style>
-  .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .steps li { display: grid; grid-template-columns: 80px 5fr 6fr; gap: var(--gutter); padding-block: 40px; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  .steps__n { font-family: var(--font-label); color: var(--brass); font-size: 1.25rem; }
-  .standard { background: var(--mist); margin-top: var(--space-section); text-align: center; }
-  .stew { margin-inline: auto; justify-items: center; }
-  .stew { display: grid; gap: var(--space-m); max-width: calc(980px + 2*var(--page-margin)); }
-  .abroad { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: end; }
-  .abroad h2 { margin-top: 12px; }
-  .faq { background: var(--bg-panel); }
-  .faq h2 { margin: 12px 0 var(--space-l); }
-  .faq details { border-top: 1px solid var(--rule); padding-block: 24px; }
-  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
-  .faq summary::after { content: "+"; font-family: var(--font-body); font-weight: 300; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq details p { margin-top: 12px; max-width: 60ch; }
-  @media (max-width: 767px) { .steps li, .abroad { grid-template-columns: 1fr; } }
+  .aintro { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); }
+  .aintro__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; max-width: 18ch; }
+  :global(.aintro__art) { width: clamp(120px, 13vw, 200px); flex: none; }
+
+  .steps { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .step { display: grid; grid-template-columns: 64px 1fr 1.3fr 140px; gap: 16px clamp(20px, 3vw, 48px); align-items: center; padding-block: clamp(28px, 3vw, 44px); border-top: 1px solid var(--rule); }
+  .step__n { font-size: .875rem; color: var(--secondary-brown); font-variant-numeric: tabular-nums; align-self: start; padding-top: .6em; }
+  .step__t { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+  .step__d { color: var(--text-muted); max-width: 46ch; }
+  .step__art { background: #EEEEEC; aspect-ratio: 1; display: grid; place-items: center; }
+  .step__art :global(.doodle) { width: 64%; }
+
+  .stew { background: var(--primary-green); color: var(--white); }
+  .stew__inner { display: grid; gap: 24px; justify-items: center; text-align: center; }
+  .stew .label { color: var(--sand); }
+  .stew__sub { color: rgba(255,255,255,.75); }
+  .stew__text { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem); line-height: 1.15; font-weight: 400; letter-spacing: -.015em; max-width: 26ch; }
+
+  .abroad { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-xl) clamp(32px, 6vw, 120px); align-items: center; }
+  .abroad__img { aspect-ratio: 4 / 3; }
+  .abroad__text { display: grid; gap: 18px; justify-items: start; max-width: 440px; }
+  .abroad__text .muted { font-size: var(--fs-body-l); line-height: 1.6; }
+
+  .faq-sec { padding-top: 0; }
+  .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 24px clamp(32px, 6vw, 120px); align-items: start; }
+  .faq__list { border-bottom: 1px solid var(--rule); }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 22px; font-size: 1.125rem; font-weight: 500; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq__icon { width: 14px; height: 14px; position: relative; flex: none; }
+  .faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid currentColor; }
+  .faq__icon::after { transform: rotate(90deg); transition: transform .3s var(--ease); }
+  .faq details[open] .faq__icon::after { transform: rotate(0deg); }
+  .faq details p { padding-bottom: 24px; max-width: 60ch; }
+
+  @media (max-width: 899px) {
+    .step { grid-template-columns: 48px 1fr 110px; }
+    .step__d { grid-column: 2 / 3; grid-row: 2; }
+    .step__art { grid-column: 3; grid-row: 1 / 3; }
+    .abroad, .faq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 599px) {
+    .aintro { flex-direction: column; align-items: flex-start; }
+    .step { grid-template-columns: 1fr 88px; gap: 12px 20px; }
+    .step__n { grid-column: 1; grid-row: 1; padding-top: 0; }
+    .step__t { grid-column: 1; grid-row: 2; }
+    .step__d { grid-column: 1 / -1; grid-row: 3; }
+    .step__art { grid-column: 2; grid-row: 1 / 3; }
+  }
 </style>

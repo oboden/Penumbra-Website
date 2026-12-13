@@ -1,27 +1,34 @@
 ---
+// Penumbra Living (phase 2 "coming soon"): full-screen split, image on one side, headline, line and the
+// sign-up on the other. Headline and line from the content doc.
 import Base from "../layouts/Base.astro";
+import Doodle from "../components/Doodle.astro";
 import { whatsappHref } from "../data/site";
 ---
 <Base title="Penumbra Living" description="The pieces we finish our spaces with, now for your home. Bedding coming soon.">
   <section class="living">
     <div class="ph living__img" data-label="Bedding detail photograph"></div>
     <div class="living__text">
-      <p class="label">Penumbra Living · Coming soon</p>
-      <h1 class="display-l">The pieces we finish our spaces with, <span class="italic">now for your home.</span></h1>
-      <p class="body-l muted">Our first collection is bedding. Leave your email and we’ll tell you when it’s ready.</p>
-      <form class="signup" action="/api/living-signup" method="post">
-        <label for="ls-email" class="label">Email</label>
-        <div class="signup__row"><input id="ls-email" name="email" type="email" required autocomplete="email" /><button class="btn" type="submit">Notify me</button></div>
+      <Doodle name="bed" class="living__art" />
+      <p class="label">Coming soon</p>
+      <h1 class="living__title">Penumbra Living.</h1>
+      <p class="living__line">The pieces we finish our spaces with, now for your home.</p>
+      <p class="muted">Our first collection is bedding. Leave your email and we’ll tell you when it’s ready.</p>
+      <form class="field-row signup" action="/api/living-signup" method="post">
+        <label class="field"><span class="field__label">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></label>
+        <button class="btn" type="submit">Notify me</button>
       </form>
       <a href={whatsappHref} class="text-link" target="_blank" rel="noopener" data-track="whatsapp_click">Or ask us on WhatsApp <span class="arrow">→</span></a>
     </div>
   </section>
 </Base>
 <style>
-  .living { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--nav-height)); background: var(--mist); }
-  .living__text { display: grid; gap: var(--space-m); align-content: center; padding: var(--space-xl) var(--page-margin); max-width: 640px; }
-  .signup { display: grid; gap: 8px; }
-  .signup__row { display: flex; gap: 10px; }
-  .signup input { flex: 1; font: 400 1rem var(--font-body); padding: 10px 12px; min-height: 44px; border: 0; border-bottom: 1px solid var(--primary-green); background: #fff; }
-  @media (max-width: 899px) { .living { grid-template-columns: 1fr; } .living__img { aspect-ratio: 4/3; } .signup__row { flex-direction: column; } }
+  .living { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - var(--nav-height)); }
+  .living__img { min-height: 100%; }
+  .living__text { display: grid; gap: 18px; align-content: center; justify-items: start; padding: var(--space-section) clamp(24px, 6vw, 112px); max-width: 680px; }
+  :global(.living__art) { width: 110px; margin-bottom: 12px; }
+  .living__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; }
+  .living__line { font-size: var(--fs-body-l); line-height: 1.5; max-width: 30ch; }
+  .signup { width: 100%; max-width: 460px; margin-top: 12px; }
+  @media (max-width: 899px) { .living { grid-template-columns: 1fr; } .living__img { aspect-ratio: 4 / 3; min-height: 0; } .living__text { padding-inline: var(--page-margin); } }
 </style>

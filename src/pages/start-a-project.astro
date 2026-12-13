@@ -1,69 +1,65 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site, whatsappHref } from "../data/site";
-import PageHeader from "../components/PageHeader.astro";
+import Doodle from "../components/Doodle.astro";
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const opt = (list: string[]) => list;
 ---
 <Base title="Start a Project" description="Tell Penumbra what you’re planning. We’ll reply within two working days.">
-  <PageHeader label="Start a Project" />
-  <section class="container lead">
-    <h1 class="display-m">Let’s talk about your space.</h1>
-    <p class="muted">Tell us what you’re planning. We’ll reply within two working days to arrange a conversation.</p>
-    <div class="lead__btns">
-      <a href={whatsappHref} class="btn" target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a>
-      <a href={`mailto:${site.email}`} class="btn btn--outline">Email {site.email}</a>
+  <!-- Opening: H1 and line from the content doc, with a doodle, as on Projects -->
+  <section class="container sintro">
+    <div class="sintro__text">
+      <h1 class="sintro__title">Let’s talk about your space.</h1>
+      <p class="sintro__line">Tell us what you’re planning. We’ll reply within two working days to arrange a conversation.</p>
     </div>
+    <Doodle name="letter" class="sintro__art" />
   </section>
+
   <section class="container start">
-    <div class="start__intro">
-      <h2 class="display-s">Our office location</h2>
-      <p class="start__city">Lagos, Nigeria</p>
-      <p class="muted">{site.address}<br />{site.hours}</p>
-      <div class="ph start__map" data-label="Map embed (add once the address is confirmed)"></div>
-    </div>
+    <aside class="start__aside">
+      <p class="start__h">Prefer to talk?</p>
+      <div class="start__btns">
+        <a href={whatsappHref} class="btn" target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a>
+        <a href={`mailto:${site.email}`} class="text-link">{site.email} <span class="arrow">→</span></a>
+      </div>
+      <dl class="start__facts">
+        <div><dt>Studio</dt><dd>{site.address}</dd></div>
+        <div><dt>Hours</dt><dd>{site.hours}</dd></div>
+        <div><dt>Phone</dt><dd>{site.phoneDisplay}</dd></div>
+      </dl>
+    </aside>
 
     <form class="form" id="enquiry" action="/api/enquiry" method="post" enctype="multipart/form-data" novalidate>
-      <p class="muted small">Fields marked * are required.</p>
       <fieldset>
-        <legend class="label">About you</legend>
-        <label>Name *<input name="name" required autocomplete="name" /></label>
-        <label>Email *<input name="email" type="email" required autocomplete="email" /></label>
-        <label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel" /></label>
-        <label>Preferred contact method *
-          <select name="contact_method" required><option value="">Choose one</option>{opt(["WhatsApp","Phone call","Email"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Country of residence *<input name="country" required autocomplete="country-name" /></label>
+        <legend><span>01</span>About you</legend>
+        <label class="field"><span class="field__label">Name <i>*</i></span><input name="name" required autocomplete="name" /></label>
+        <label class="field"><span class="field__label">Email <i>*</i></span><input name="email" type="email" required autocomplete="email" /></label>
+        <label class="field"><span class="field__label">Phone / WhatsApp <i>*</i></span><input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label class="field"><span class="field__label">Preferred contact method <i>*</i></span><select name="contact_method" required><option value="">Choose one</option>{opt(["WhatsApp","Phone call","Email"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Country of residence <i>*</i></span><input name="country" required autocomplete="country-name" /></label>
       </fieldset>
       <fieldset>
-        <legend class="label">The project</legend>
-        <label>Project city and area *<input name="location" required placeholder="e.g. Ikoyi, Lagos" /></label>
-        <label>Project type *
-          <select name="project_type" required><option value="">Choose one</option>{opt(["Residential","Hospitality","Commercial"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Service needed *
-          <select name="service" required><option value="">Choose one</option>{opt(["Design Only","Design + Procurement","Turnkey Project Delivery","Hospitality & Developer FF&E","Not sure"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Property status
-          <select name="property_status"><option value="">Choose one</option>{opt(["I own it","I’m buying it","Leased / rented","Development for sale or let"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Project stage
-          <select name="project_stage"><option value="">Choose one</option>{opt(["Planning","Under construction","Completed shell","Renovation"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Approximate size or number of rooms<input name="size" placeholder="e.g. 4-bedroom duplex, 350 m²" /></label>
-        <label>Target timeline
-          <select name="timeline"><option value="">Choose one</option>{opt(["As soon as possible","Within 3 months","3 to 6 months","6 to 12 months","More than 12 months","Not sure yet"]).map((o) => <option>{o}</option>)}</select></label>
-        <label>Indicative budget
-          <select name="budget"><option value="">Choose one</option>{opt(["Band 1 (to be confirmed)","Band 2 (to be confirmed)","Band 3 (to be confirmed)","Band 4 (to be confirmed)","Prefer to discuss"]).map((o) => <option>{o}</option>)}</select></label>
+        <legend><span>02</span>The project</legend>
+        <label class="field"><span class="field__label">Project city and area <i>*</i></span><input name="location" required placeholder="e.g. Ikoyi, Lagos" /></label>
+        <label class="field"><span class="field__label">Project type <i>*</i></span><select name="project_type" required><option value="">Choose one</option>{opt(["Residential","Hospitality","Commercial"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Service needed <i>*</i></span><select name="service" required><option value="">Choose one</option>{opt(["Design Only","Design + Procurement","Turnkey Project Delivery","Hospitality & Developer FF&E","Not sure"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Property status</span><select name="property_status"><option value="">Choose one</option>{opt(["I own it","I’m buying it","Leased / rented","Development for sale or let"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Project stage</span><select name="project_stage"><option value="">Choose one</option>{opt(["Planning","Under construction","Completed shell","Renovation"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Approximate size or number of rooms</span><input name="size" placeholder="e.g. 4-bedroom duplex, 350 m²" /></label>
+        <label class="field"><span class="field__label">Target timeline</span><select name="timeline"><option value="">Choose one</option>{opt(["As soon as possible","Within 3 months","3 to 6 months","6 to 12 months","More than 12 months","Not sure yet"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="field"><span class="field__label">Indicative budget</span><select name="budget"><option value="">Choose one</option>{opt(["Band 1 (to be confirmed)","Band 2 (to be confirmed)","Band 3 (to be confirmed)","Band 4 (to be confirmed)","Prefer to discuss"]).map((o) => <option>{o}</option>)}</select></label>
       </fieldset>
       <fieldset>
-        <legend class="label">Your brief</legend>
-        <label class="full">Tell us about the project *<textarea name="brief" rows="6" required></textarea></label>
-        <label class="full">Drawings or photos (PDF, JPG, PNG or DWG, up to 20 MB in total)
-          <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg" /></label>
-        <label class="full">How did you hear about Penumbra?
-          <select name="heard"><option value="">Choose one</option>{opt(["Instagram","Referral from a friend or client","Google search","Architect or partner","Press","Other"]).map((o) => <option>{o}</option>)}</select></label>
-        <label class="check full"><input type="checkbox" name="consent" required /> I agree to Penumbra storing these details to respond to my enquiry, as set out in the <a href="/privacy/">Privacy Notice</a>. *</label>
+        <legend><span>03</span>Your brief</legend>
+        <label class="field full"><span class="field__label">Tell us about the project <i>*</i></span><textarea name="brief" rows="6" required></textarea></label>
+        <label class="field full"><span class="field__label">Drawings or photos (PDF, JPG, PNG or DWG, up to 20 MB in total)</span><input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg" /></label>
+        <label class="field full"><span class="field__label">How did you hear about Penumbra?</span><select name="heard"><option value="">Choose one</option>{opt(["Instagram","Referral from a friend or client","Google search","Architect or partner","Press","Other"]).map((o) => <option>{o}</option>)}</select></label>
+        <label class="check full"><input type="checkbox" name="consent" required /><span> I agree to Penumbra storing these details to respond to my enquiry, as set out in the <a href="/privacy/">Privacy Notice</a>. *</span></label>
       </fieldset>
       <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
       <p class="form__error" role="alert" hidden></p>
-      <button class="btn" type="submit">Send enquiry</button>
+      <div class="form__foot"><p class="small muted">Fields marked <i class="req">*</i> are required.</p><button class="btn" type="submit">Send enquiry</button></div>
     </form>
 
     <div class="done" id="done" hidden tabindex="-1">
@@ -74,31 +70,36 @@ const opt = (list: string[]) => list;
   {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Base>
 <style>
-  .lead { text-align: center; display: grid; gap: 16px; justify-items: center; padding-block: var(--space-section) var(--space-xl); max-width: calc(860px + 2 * var(--page-margin)); }
-  .lead__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 45px; margin-top: 12px; }
-  .start { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-xl) clamp(32px, 5vw, 64px); padding-bottom: var(--space-section); }
-  .start__intro { display: grid; gap: 14px; align-content: start; position: sticky; top: calc(var(--nav-height) + 32px); }
-  .start__city { font-size: 1.5rem; font-weight: 500; }
-  .start__map { aspect-ratio: 4 / 3; margin-top: 8px; }
+  .sintro { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); }
+  .sintro__text { display: grid; gap: clamp(16px, 2vw, 24px); }
+  .sintro__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; max-width: 16ch; }
+  .sintro__line { color: var(--text-muted); max-width: 44ch; font-size: var(--fs-body-l); line-height: 1.55; }
+  :global(.sintro__art) { width: clamp(120px, 13vw, 200px); flex: none; }
+
+  .start { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-xl) clamp(40px, 7vw, 140px); padding-bottom: var(--space-section-l); border-top: 1px solid var(--rule); padding-top: clamp(40px, 4vw, 64px); }
+  .start__aside { display: grid; gap: 24px; align-content: start; position: sticky; top: calc(var(--nav-height) + 32px); }
+  .start__h { font-size: 1.375rem; font-weight: 500; }
+  .start__btns { display: grid; gap: 8px; justify-items: start; }
+  .start__facts { margin: 8px 0 0; display: grid; }
+  .start__facts div { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding-block: 14px; border-top: 1px solid var(--rule); font-size: .875rem; }
+  .start__facts dt { font-size: .6875rem; text-transform: uppercase; letter-spacing: .12em; color: var(--label-text); padding-top: 2px; }
+  .start__facts dd { margin: 0; color: var(--text-muted); }
+
+  .form { display: grid; gap: clamp(48px, 5vw, 72px); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(20px, 3vw, 40px); min-width: 0; }
+  legend { float: left; width: 100%; grid-column: 1 / -1; padding: 0 0 4px; margin-bottom: 8px; font-size: 1.375rem; font-weight: 500; display: flex; align-items: baseline; gap: 14px; }
+  legend span { font-size: .8125rem; font-weight: 400; color: var(--secondary-brown); font-variant-numeric: tabular-nums; }
+  .full { grid-column: 1 / -1; }
+  .form__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--rule); padding-top: 28px; }
   .small { font-size: .875rem; }
-  .form { display: grid; gap: var(--space-l); }
-  fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gutter); }
-  legend { padding: 0 0 4px; float: left; grid-column: 1 / -1; }
-  label { display: grid; gap: 4px; font-size: .875rem; color: var(--label-text); }
-  legend { color: var(--primary-green); font-weight: 500; }
-  label.full { grid-column: 1 / -1; }
-  input, select, textarea { font: 400 1rem var(--font-body); color: var(--text); background: #fff; border: 0; border-bottom: 1px solid var(--primary-green); border-radius: 0; padding: 10px 0; min-height: 44px; width: 100%; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-bottom-color: var(--secondary-brown); box-shadow: 0 1px 0 var(--secondary-brown); }
-  input[type="file"] { background: var(--secondary-cream); border: 1px dashed var(--primary-beige); padding: 12px; }
-  textarea { border: 1px solid var(--primary-beige); padding: 12px; }
-  .check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; }
-  .check input { width: 20px; min-height: 20px; margin-top: 2px; }
+  .req { font-style: normal; color: var(--secondary-brown); }
   .hp { position: absolute; left: -9999px; }
-  .form__error { color: #8a2a1a; }
+  .form__error { color: #9A3B2A; }
   .done { grid-column: 2; display: grid; gap: 16px; align-content: start; }
   .done[hidden] { display: none; }
-  @media (max-width: 899px) { .start { grid-template-columns: 1fr; } .start__intro { position: static; } .done { grid-column: 1; } }
-  @media (max-width: 599px) { fieldset { grid-template-columns: 1fr; } }
+  @media (max-width: 899px) { .start { grid-template-columns: 1fr; } .start__aside { position: static; } .done { grid-column: 1; } }
+  @media (max-width: 699px) { .sintro { flex-direction: column; align-items: flex-start; } :global(.sintro__art) { width: 120px; } }
+  @media (max-width: 599px) { fieldset { grid-template-columns: 1fr; gap: 28px; } }
 </style>
 <script>
   const form = document.querySelector<HTMLFormElement>("#enquiry")!;
