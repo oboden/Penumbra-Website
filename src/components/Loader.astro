@@ -1,0 +1,37 @@
+---
+// Page loader: the Penumbra mark pulsing on Cream. Shows while a page loads and when moving between pages,
+// then fades out. Only runs with JavaScript (the class is set inline in <head>), so the page is never blocked without it.
+---
+<div class="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="298.932 260.778 120.808 120.808" width="64" height="64"><path d="M329.432 270.844L329.439 270.865L305.404 270.865L305.404 304.833C305.410 323.923 320.867 339.406 339.957 339.443C343.956 339.407 347.917 338.669 351.661 337.265L363.124 371.520L413.268 371.520L413.268 270.844L329.432 270.844M369.206 276.227L369.206 304.833C369.175 315.129 363.716 324.645 354.844 329.870L336.889 276.227L369.206 276.227M339.958 334.081C323.827 334.048 310.767 320.964 310.765 304.833L310.765 276.227L331.234 276.227L349.967 332.203C346.768 333.417 343.379 334.052 339.958 334.081M407.907 366.159L366.991 366.159L356.564 335.008C367.622 328.988 374.522 317.423 374.567 304.833L374.567 276.205L407.907 276.205L407.907 366.159" /></svg>
+</div>
+<style>
+  .loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--cream, #F3F1EF);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+  :global(html.is-loading) .loader { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s ease, visibility 0s; }
+  .loader__mark { width: clamp(56px, 6vw, 76px); height: auto; fill: var(--forest, #16342F); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.94); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .loader__mark { animation: none; } }
+</style>
+<script>
+  const html = document.documentElement;
+  const start = performance.now();
+  const hide = () => setTimeout(() => html.classList.remove("is-loading"), Math.max(0, 450 - (performance.now() - start)));
+  if (document.readyState === "complete") hide(); else window.addEventListener("load", hide, { once: true });
+  setTimeout(() => html.classList.remove("is-loading"), 3000); // never hold a page longer than this
+  // Coming back with the browser's back button: the page is restored from cache, so just show it.
+  window.addEventListener("pageshow", (e) => { if (e.persisted) html.classList.remove("is-loading"); });
+  // Moving to another page on the site: fade the loader in, then go.
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest("a");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== "_self") return;
+    if (a.hasAttribute("download")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
+    html.classList.add("is-loading");
+    setTimeout(() => { location.href = url.href; }, 280);
+  });
+</script>

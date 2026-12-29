@@ -3,7 +3,6 @@
 // article cards in a three-column grid (as on Home). Headline and categories from the content doc;
 // the three launch articles are the doc's suggestions [confirm topics].
 import Base from "../layouts/Base.astro";
-import Doodle from "../components/Doodle.astro";
 const cats = ["All", "Why This Works", "Material Matters", "The Making Of", "Inside the Brief", "Penumbra Notes"];
 const posts = [
   { t: "How we choose finishes for Lagos humidity", c: "Material Matters" },
@@ -13,8 +12,7 @@ const posts = [
 ---
 <Base title="Journal" description="Notes from the Penumbra studio.">
   <section class="container jintro">
-    <h1 class="jintro__title">Notes from the studio.</h1>
-    <Doodle name="book" class="jintro__art" />
+    <h1 class="jintro__title">Notes from<br /> the studio.</h1>
   </section>
 
   <section class="section-l jlist">
@@ -42,7 +40,6 @@ const posts = [
 <style>
   .jintro { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); }
   .jintro__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; }
-  :global(.jintro__art) { width: clamp(120px, 13vw, 200px); flex: none; }
   .jlist { padding-top: 0; }
   .jbar { margin-bottom: clamp(28px, 3vw, 44px); border-bottom: 1px solid var(--rule); }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; }

@@ -1,4 +1,5 @@
 ---
+import Loader from "../components/Loader.astro";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -20,6 +21,7 @@ const localBusiness = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add("is-loading")</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -39,6 +41,7 @@ const localBusiness = {
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
+    <Loader />
     <a href="#main" class="skip-link">Skip to content</a>
     <Nav />
     <main id="main"><slot /></main>

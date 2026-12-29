@@ -17,7 +17,6 @@ const faqs = ["How do your fees work?", "What size of project do you take on?", 
 <Base title="Our Approach" description="Five steps from the first conversation to the visit after handover.">
   <section class="container aintro">
     <h1 class="aintro__title">From the first conversation to the visit after handover.</h1>
-    <Doodle name="talk" class="aintro__art" />
   </section>
 
   <!-- Steps: number, title, text and a doodle on one ruled row each -->
@@ -74,7 +73,6 @@ const faqs = ["How do your fees work?", "What size of project do you take on?", 
 <style>
   .aintro { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 5vw, 96px); padding-bottom: clamp(48px, 5vw, 96px); }
   .aintro__title { font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.5rem); line-height: 1.04; font-weight: 400; letter-spacing: -.02em; max-width: 18ch; }
-  :global(.aintro__art) { width: clamp(120px, 13vw, 200px); flex: none; }
 
   .steps { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
   .step { display: grid; grid-template-columns: 64px 1fr 1.3fr 140px; gap: 16px clamp(20px, 3vw, 48px); align-items: center; padding-block: clamp(28px, 3vw, 44px); border-top: 1px solid var(--rule); }
